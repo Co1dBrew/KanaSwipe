@@ -6,6 +6,8 @@ struct PracticeView: View {
     @StateObject private var viewModel: PracticeViewModel
     @State private var cardOffset: CGSize = .zero
     @State private var showingSettings = false
+    /// 极速模式倒计时进度条（1 → 0），仅用于视觉提示；真正的超时判定由 .task 触发。
+    @State private var speedBar: Double = 1
 
     init(module: any LearningModule, store: LocalLearningStore, sessionType: SessionType) {
         _viewModel = StateObject(
@@ -33,14 +35,25 @@ struct PracticeView: View {
             }
         }
         .navigationBarTitleDisplayMode(.inline)
+        // 只保留一个退出入口（用户反馈 R19：系统返回 + 右上 ✕ 重复）。
+        // 已作答时先结算显示本次总结，学习记录不悄悄丢弃；总结页/未作答时直接返回。
+        .navigationBarBackButtonHidden(true)
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItem(placement: .topBarLeading) {
                 Button {
-                    dismiss()
+                    if viewModel.summary == nil, viewModel.hasAnsweredThisSession {
+                        viewModel.finishEarly()
+                    } else {
+                        dismiss()
+                    }
                 } label: {
-                    Image(systemName: "xmark")
+                    Image(systemName: "chevron.left")
                 }
-                .accessibilityLabel("结束练习")
+                .accessibilityLabel(
+                    viewModel.summary == nil && viewModel.hasAnsweredThisSession
+                        ? "结束练习并查看总结"
+                        : "返回"
+                )
             }
         }
         .onChange(of: viewModel.currentQuestion?.id) {
@@ -48,6 +61,25 @@ struct PracticeView: View {
                 cardOffset = .zero
             }
         }
+        // 极速模式：每道题重新计时，限时到点自动判错并进入下一题（PDM §5.4）。
+        .task(id: speedTaskKey) {
+            guard viewModel.isSpeedMode, viewModel.currentQuestion != nil else { return }
+
+            speedBar = 1
+            if !reduceMotion {
+                withAnimation(.linear(duration: Double(viewModel.speedTimeLimit))) { speedBar = 0 }
+            }
+
+            guard !viewModel.isLocked else { return }
+            try? await Task.sleep(for: .seconds(Double(viewModel.speedTimeLimit)))
+            guard !Task.isCancelled, !viewModel.isLocked else { return }
+            viewModel.submitTimeout()
+        }
+    }
+
+    /// 题目 id 变化或会话结束都会让计时任务重启/停止。
+    private var speedTaskKey: String {
+        viewModel.currentQuestion?.id ?? "summary"
     }
 
     private var practiceBody: some View {
@@ -97,7 +129,26 @@ struct PracticeView: View {
 
             ProgressView(value: viewModel.progressValue)
                 .tint(AppTheme.blue)
+
+            if viewModel.isSpeedMode {
+                speedCountdown
+            }
         }
+    }
+
+    private var speedCountdown: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "bolt.fill")
+                .font(.caption.weight(.bold))
+                .foregroundStyle(AppTheme.violet)
+            ProgressView(value: speedBar)
+                .tint(AppTheme.violet)
+            Text("限时 \(viewModel.speedTimeLimit)s")
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(AppTheme.secondaryInk)
+                .monospacedDigit()
+        }
+        .accessibilityLabel("极速模式，每题限时 \(viewModel.speedTimeLimit) 秒")
     }
 
     private func swipeQuestion(_ question: PracticeQuestion) -> some View {
@@ -249,11 +300,13 @@ struct PracticeView: View {
                     Button {
                         viewModel.continueAfterFeedback()
                     } label: {
+                        // 文字用 page 而非固定白色：深色模式下 ink 接近白色，白字会不可读；
+                        // 高度 44pt 满足最小命中目标。
                         Text("继续")
                             .font(.subheadline.weight(.semibold))
-                            .frame(width: 96, height: 38)
+                            .frame(width: 96, height: 44)
                             .background(AppTheme.ink, in: RoundedRectangle(cornerRadius: 8))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(AppTheme.page)
                     }
                     .buttonStyle(.plain)
                     .opacity(viewModel.isLocked ? 1 : 0)

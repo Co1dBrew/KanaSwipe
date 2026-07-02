@@ -24,6 +24,12 @@ struct MistakeBookView: View {
             VStack(alignment: .leading, spacing: 16) {
                 header
 
+                // 易混淆专项：基于预设混淆组（し/ち/つ、シ/ツ/ソ/ン 等），始终可练。
+                NavigationLink(value: AppRoute.practice(moduleId: module.id, sessionType: .confusion)) {
+                    PrimaryActionButton(title: "易混淆专项", systemImage: "square.on.square.dashed", tint: AppTheme.violet)
+                }
+                .buttonStyle(.plain)
+
                 if mistakeRows.isEmpty {
                     EmptyStateView(
                         systemImage: "checkmark.seal",
@@ -125,6 +131,7 @@ private struct MistakeRowView: View {
 
     private var confusionBadges: [String] {
         row.progress.confusionMap
+            .filter { !$0.key.isEmpty }
             .sorted { $0.value > $1.value }
             .prefix(3)
             .map { "\($0.key) x\($0.value)" }

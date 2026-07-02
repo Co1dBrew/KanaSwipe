@@ -63,6 +63,15 @@ struct SessionSummaryView: View {
                 systemImage: "xmark.circle.fill",
                 tint: AppTheme.coral
             )
+
+            if summary.session.sessionType == .speed {
+                MetricTile(
+                    title: "超时",
+                    value: "\(summary.timeoutCount)",
+                    systemImage: "hourglass",
+                    tint: AppTheme.violet
+                )
+            }
         }
     }
 

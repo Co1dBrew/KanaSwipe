@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Xcode 用户态文件（个人窗口布局、断点等，不应入库）
+xcuserdata/
+*.xcuserstate
+
+# 构建产物
+build/
+DerivedData/
+
+# Swift Package Manager
+.swiftpm/
+.build/

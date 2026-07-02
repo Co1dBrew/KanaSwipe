@@ -1,0 +1,4162 @@
+[
+  {
+    "id": "hiragana_a",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "あ",
+    "primaryAnswer": "a",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "あ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ア",
+      "row": "あ行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_a",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ア",
+    "primaryAnswer": "a",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "あ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "あ",
+      "row": "あ行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_i",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "い",
+    "primaryAnswer": "i",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "あ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "イ",
+      "row": "あ行",
+      "column": "い段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_i",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "イ",
+    "primaryAnswer": "i",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "あ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "い",
+      "row": "あ行",
+      "column": "い段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_u",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "う",
+    "primaryAnswer": "u",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "あ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ウ",
+      "row": "あ行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_u",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ウ",
+    "primaryAnswer": "u",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "あ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "う",
+      "row": "あ行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_e",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "え",
+    "primaryAnswer": "e",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "あ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "エ",
+      "row": "あ行",
+      "column": "え段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_e",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "エ",
+    "primaryAnswer": "e",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "あ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "え",
+      "row": "あ行",
+      "column": "え段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_o",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "お",
+    "primaryAnswer": "o",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "あ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "オ",
+      "row": "あ行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_o",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "オ",
+    "primaryAnswer": "o",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "あ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "お",
+      "row": "あ行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_ka",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "か",
+    "primaryAnswer": "ka",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "か_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "カ",
+      "row": "か行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_ka",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "カ",
+    "primaryAnswer": "ka",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "か_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "か",
+      "row": "か行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_ki",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "き",
+    "primaryAnswer": "ki",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "か_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "キ",
+      "row": "か行",
+      "column": "い段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_ki",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "キ",
+    "primaryAnswer": "ki",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "か_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "き",
+      "row": "か行",
+      "column": "い段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_ku",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "く",
+    "primaryAnswer": "ku",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "か_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ク",
+      "row": "か行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_ku",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ク",
+    "primaryAnswer": "ku",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "か_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "く",
+      "row": "か行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_ke",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "け",
+    "primaryAnswer": "ke",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "か_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ケ",
+      "row": "か行",
+      "column": "え段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_ke",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ケ",
+    "primaryAnswer": "ke",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "か_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "け",
+      "row": "か行",
+      "column": "え段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_ko",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "こ",
+    "primaryAnswer": "ko",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "か_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "コ",
+      "row": "か行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_ko",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "コ",
+    "primaryAnswer": "ko",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "か_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "こ",
+      "row": "か行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_sa",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "さ",
+    "primaryAnswer": "sa",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "さ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "サ",
+      "row": "さ行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_sa",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "サ",
+    "primaryAnswer": "sa",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "さ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "さ",
+      "row": "さ行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_shi",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "し",
+    "primaryAnswer": "shi",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "さ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "シ",
+      "row": "さ行",
+      "column": "い段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_shi",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "シ",
+    "primaryAnswer": "shi",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "さ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "し",
+      "row": "さ行",
+      "column": "い段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_su",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "す",
+    "primaryAnswer": "su",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "さ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ス",
+      "row": "さ行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_su",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ス",
+    "primaryAnswer": "su",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "さ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "す",
+      "row": "さ行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_se",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "せ",
+    "primaryAnswer": "se",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "さ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "セ",
+      "row": "さ行",
+      "column": "え段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_se",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "セ",
+    "primaryAnswer": "se",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "さ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "せ",
+      "row": "さ行",
+      "column": "え段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_so",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "そ",
+    "primaryAnswer": "so",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "さ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ソ",
+      "row": "さ行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_so",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ソ",
+    "primaryAnswer": "so",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "さ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "そ",
+      "row": "さ行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_ta",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "た",
+    "primaryAnswer": "ta",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "た_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "タ",
+      "row": "た行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_ta",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "タ",
+    "primaryAnswer": "ta",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "た_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "た",
+      "row": "た行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_chi",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ち",
+    "primaryAnswer": "chi",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "た_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "チ",
+      "row": "た行",
+      "column": "い段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_chi",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "チ",
+    "primaryAnswer": "chi",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "た_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ち",
+      "row": "た行",
+      "column": "い段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_tsu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "つ",
+    "primaryAnswer": "tsu",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "た_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ツ",
+      "row": "た行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_tsu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ツ",
+    "primaryAnswer": "tsu",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "た_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "つ",
+      "row": "た行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_te",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "て",
+    "primaryAnswer": "te",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "た_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "テ",
+      "row": "た行",
+      "column": "え段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_te",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "テ",
+    "primaryAnswer": "te",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "た_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "て",
+      "row": "た行",
+      "column": "え段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_to",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "と",
+    "primaryAnswer": "to",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "た_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ト",
+      "row": "た行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_to",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ト",
+    "primaryAnswer": "to",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "た_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "と",
+      "row": "た行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_na",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "な",
+    "primaryAnswer": "na",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "な_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ナ",
+      "row": "な行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_na",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ナ",
+    "primaryAnswer": "na",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "な_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "な",
+      "row": "な行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_ni",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "に",
+    "primaryAnswer": "ni",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "な_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ニ",
+      "row": "な行",
+      "column": "い段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_ni",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ニ",
+    "primaryAnswer": "ni",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "な_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "に",
+      "row": "な行",
+      "column": "い段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_nu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ぬ",
+    "primaryAnswer": "nu",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "な_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ヌ",
+      "row": "な行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_nu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ヌ",
+    "primaryAnswer": "nu",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "な_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ぬ",
+      "row": "な行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_ne",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ね",
+    "primaryAnswer": "ne",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "な_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ネ",
+      "row": "な行",
+      "column": "え段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_ne",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ネ",
+    "primaryAnswer": "ne",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "な_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ね",
+      "row": "な行",
+      "column": "え段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_no",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "の",
+    "primaryAnswer": "no",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "な_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ノ",
+      "row": "な行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_no",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ノ",
+    "primaryAnswer": "no",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "な_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "の",
+      "row": "な行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_ha",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "は",
+    "primaryAnswer": "ha",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "は_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ハ",
+      "row": "は行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_ha",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ハ",
+    "primaryAnswer": "ha",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "は_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "は",
+      "row": "は行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_hi",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ひ",
+    "primaryAnswer": "hi",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "は_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ヒ",
+      "row": "は行",
+      "column": "い段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_hi",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ヒ",
+    "primaryAnswer": "hi",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "は_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ひ",
+      "row": "は行",
+      "column": "い段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_fu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ふ",
+    "primaryAnswer": "fu",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "は_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "フ",
+      "row": "は行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_fu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "フ",
+    "primaryAnswer": "fu",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "は_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ふ",
+      "row": "は行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_he",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "へ",
+    "primaryAnswer": "he",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "は_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ヘ",
+      "row": "は行",
+      "column": "え段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_he",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ヘ",
+    "primaryAnswer": "he",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "は_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "へ",
+      "row": "は行",
+      "column": "え段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_ho",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ほ",
+    "primaryAnswer": "ho",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "は_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ホ",
+      "row": "は行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_ho",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ホ",
+    "primaryAnswer": "ho",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "は_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ほ",
+      "row": "は行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_ma",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ま",
+    "primaryAnswer": "ma",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "ま_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "マ",
+      "row": "ま行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_ma",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "マ",
+    "primaryAnswer": "ma",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "ま_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ま",
+      "row": "ま行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_mi",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "み",
+    "primaryAnswer": "mi",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "ま_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ミ",
+      "row": "ま行",
+      "column": "い段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_mi",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ミ",
+    "primaryAnswer": "mi",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "ま_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "み",
+      "row": "ま行",
+      "column": "い段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_mu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "む",
+    "primaryAnswer": "mu",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "ま_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ム",
+      "row": "ま行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_mu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ム",
+    "primaryAnswer": "mu",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "ま_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "む",
+      "row": "ま行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_me",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "め",
+    "primaryAnswer": "me",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "ま_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "メ",
+      "row": "ま行",
+      "column": "え段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_me",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "メ",
+    "primaryAnswer": "me",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "ま_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "め",
+      "row": "ま行",
+      "column": "え段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_mo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "も",
+    "primaryAnswer": "mo",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "ま_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "モ",
+      "row": "ま行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_mo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "モ",
+    "primaryAnswer": "mo",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "ま_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "も",
+      "row": "ま行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_ya",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "や",
+    "primaryAnswer": "ya",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "や_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ヤ",
+      "row": "や行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_ya",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ヤ",
+    "primaryAnswer": "ya",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "や_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "や",
+      "row": "や行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_yu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ゆ",
+    "primaryAnswer": "yu",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "や_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ユ",
+      "row": "や行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_yu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ユ",
+    "primaryAnswer": "yu",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "や_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ゆ",
+      "row": "や行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_yo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "よ",
+    "primaryAnswer": "yo",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "や_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ヨ",
+      "row": "や行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_yo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ヨ",
+    "primaryAnswer": "yo",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "や_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "よ",
+      "row": "や行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_ra",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ら",
+    "primaryAnswer": "ra",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "ら_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ラ",
+      "row": "ら行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_ra",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ラ",
+    "primaryAnswer": "ra",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "ら_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ら",
+      "row": "ら行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_ri",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "り",
+    "primaryAnswer": "ri",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "ら_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "リ",
+      "row": "ら行",
+      "column": "い段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_ri",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "リ",
+    "primaryAnswer": "ri",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "ら_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "り",
+      "row": "ら行",
+      "column": "い段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_ru",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "る",
+    "primaryAnswer": "ru",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "ら_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ル",
+      "row": "ら行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_ru",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ル",
+    "primaryAnswer": "ru",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "ら_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "る",
+      "row": "ら行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_re",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "れ",
+    "primaryAnswer": "re",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "ら_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "レ",
+      "row": "ら行",
+      "column": "え段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_re",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "レ",
+    "primaryAnswer": "re",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "ら_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "れ",
+      "row": "ら行",
+      "column": "え段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_ro",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ろ",
+    "primaryAnswer": "ro",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "ら_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ロ",
+      "row": "ら行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_ro",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ロ",
+    "primaryAnswer": "ro",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "ら_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ろ",
+      "row": "ら行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_wa",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "わ",
+    "primaryAnswer": "wa",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "わ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ワ",
+      "row": "わ行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_wa",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ワ",
+    "primaryAnswer": "wa",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "わ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "わ",
+      "row": "わ行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_wo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "を",
+    "primaryAnswer": "wo",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "わ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ヲ",
+      "row": "わ行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_wo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ヲ",
+    "primaryAnswer": "wo",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "わ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "を",
+      "row": "わ行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_n",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ん",
+    "primaryAnswer": "n",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "seion",
+      "n_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ン",
+      "row": "ん",
+      "column": "ん"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_n",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ン",
+    "primaryAnswer": "n",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "seion",
+      "n_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ん",
+      "row": "ん",
+      "column": "ん"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_ga",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "が",
+    "primaryAnswer": "ga",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "dakuon",
+      "が_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ガ",
+      "row": "が行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_ga",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ガ",
+    "primaryAnswer": "ga",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "dakuon",
+      "が_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "が",
+      "row": "が行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_gi",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ぎ",
+    "primaryAnswer": "gi",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "dakuon",
+      "が_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ギ",
+      "row": "が行",
+      "column": "い段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_gi",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ギ",
+    "primaryAnswer": "gi",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "dakuon",
+      "が_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ぎ",
+      "row": "が行",
+      "column": "い段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_gu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ぐ",
+    "primaryAnswer": "gu",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "dakuon",
+      "が_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "グ",
+      "row": "が行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_gu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "グ",
+    "primaryAnswer": "gu",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "dakuon",
+      "が_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ぐ",
+      "row": "が行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_ge",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "げ",
+    "primaryAnswer": "ge",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "dakuon",
+      "が_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ゲ",
+      "row": "が行",
+      "column": "え段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_ge",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ゲ",
+    "primaryAnswer": "ge",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "dakuon",
+      "が_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "げ",
+      "row": "が行",
+      "column": "え段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_go",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ご",
+    "primaryAnswer": "go",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "dakuon",
+      "が_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ゴ",
+      "row": "が行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_go",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ゴ",
+    "primaryAnswer": "go",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "dakuon",
+      "が_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ご",
+      "row": "が行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_za",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ざ",
+    "primaryAnswer": "za",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "dakuon",
+      "ざ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ザ",
+      "row": "ざ行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_za",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ザ",
+    "primaryAnswer": "za",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "dakuon",
+      "ざ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ざ",
+      "row": "ざ行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_ji",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "じ",
+    "primaryAnswer": "ji",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "dakuon",
+      "ざ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ジ",
+      "row": "ざ行",
+      "column": "い段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_ji",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ジ",
+    "primaryAnswer": "ji",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "dakuon",
+      "ざ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "じ",
+      "row": "ざ行",
+      "column": "い段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_zu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ず",
+    "primaryAnswer": "zu",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "dakuon",
+      "ざ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ズ",
+      "row": "ざ行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_zu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ズ",
+    "primaryAnswer": "zu",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "dakuon",
+      "ざ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ず",
+      "row": "ざ行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_ze",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ぜ",
+    "primaryAnswer": "ze",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "dakuon",
+      "ざ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ゼ",
+      "row": "ざ行",
+      "column": "え段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_ze",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ゼ",
+    "primaryAnswer": "ze",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "dakuon",
+      "ざ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ぜ",
+      "row": "ざ行",
+      "column": "え段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_zo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ぞ",
+    "primaryAnswer": "zo",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "dakuon",
+      "ざ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ゾ",
+      "row": "ざ行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_zo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ゾ",
+    "primaryAnswer": "zo",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "dakuon",
+      "ざ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ぞ",
+      "row": "ざ行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_da",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "だ",
+    "primaryAnswer": "da",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "dakuon",
+      "だ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ダ",
+      "row": "だ行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_da",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ダ",
+    "primaryAnswer": "da",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "dakuon",
+      "だ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "だ",
+      "row": "だ行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_di",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ぢ",
+    "primaryAnswer": "ji",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "dakuon",
+      "だ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ヂ",
+      "row": "だ行",
+      "column": "い段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_di",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ヂ",
+    "primaryAnswer": "ji",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "dakuon",
+      "だ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ぢ",
+      "row": "だ行",
+      "column": "い段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_du",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "づ",
+    "primaryAnswer": "zu",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "dakuon",
+      "だ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ヅ",
+      "row": "だ行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_du",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ヅ",
+    "primaryAnswer": "zu",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "dakuon",
+      "だ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "づ",
+      "row": "だ行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_de",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "で",
+    "primaryAnswer": "de",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "dakuon",
+      "だ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "デ",
+      "row": "だ行",
+      "column": "え段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_de",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "デ",
+    "primaryAnswer": "de",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "dakuon",
+      "だ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "で",
+      "row": "だ行",
+      "column": "え段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_do",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ど",
+    "primaryAnswer": "do",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "dakuon",
+      "だ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ド",
+      "row": "だ行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_do",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ド",
+    "primaryAnswer": "do",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "dakuon",
+      "だ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ど",
+      "row": "だ行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_ba",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ば",
+    "primaryAnswer": "ba",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "dakuon",
+      "ば_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "バ",
+      "row": "ば行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_ba",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "バ",
+    "primaryAnswer": "ba",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "dakuon",
+      "ば_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ば",
+      "row": "ば行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_bi",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "び",
+    "primaryAnswer": "bi",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "dakuon",
+      "ば_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ビ",
+      "row": "ば行",
+      "column": "い段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_bi",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ビ",
+    "primaryAnswer": "bi",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "dakuon",
+      "ば_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "び",
+      "row": "ば行",
+      "column": "い段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_bu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ぶ",
+    "primaryAnswer": "bu",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "dakuon",
+      "ば_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ブ",
+      "row": "ば行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_bu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ブ",
+    "primaryAnswer": "bu",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "dakuon",
+      "ば_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ぶ",
+      "row": "ば行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_be",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "べ",
+    "primaryAnswer": "be",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "dakuon",
+      "ば_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ベ",
+      "row": "ば行",
+      "column": "え段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_be",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ベ",
+    "primaryAnswer": "be",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "dakuon",
+      "ば_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "べ",
+      "row": "ば行",
+      "column": "え段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_bo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ぼ",
+    "primaryAnswer": "bo",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "dakuon",
+      "ば_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ボ",
+      "row": "ば行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_bo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ボ",
+    "primaryAnswer": "bo",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "dakuon",
+      "ば_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ぼ",
+      "row": "ば行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_pa",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ぱ",
+    "primaryAnswer": "pa",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "handakuon",
+      "ぱ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "パ",
+      "row": "ぱ行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_pa",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "パ",
+    "primaryAnswer": "pa",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "handakuon",
+      "ぱ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ぱ",
+      "row": "ぱ行",
+      "column": "あ段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_pi",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ぴ",
+    "primaryAnswer": "pi",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "handakuon",
+      "ぱ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ピ",
+      "row": "ぱ行",
+      "column": "い段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_pi",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ピ",
+    "primaryAnswer": "pi",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "handakuon",
+      "ぱ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ぴ",
+      "row": "ぱ行",
+      "column": "い段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_pu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ぷ",
+    "primaryAnswer": "pu",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "handakuon",
+      "ぱ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "プ",
+      "row": "ぱ行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_pu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "プ",
+    "primaryAnswer": "pu",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "handakuon",
+      "ぱ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ぷ",
+      "row": "ぱ行",
+      "column": "う段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_pe",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ぺ",
+    "primaryAnswer": "pe",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "handakuon",
+      "ぱ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ペ",
+      "row": "ぱ行",
+      "column": "え段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_pe",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ペ",
+    "primaryAnswer": "pe",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "handakuon",
+      "ぱ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ぺ",
+      "row": "ぱ行",
+      "column": "え段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_po",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ぽ",
+    "primaryAnswer": "po",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "handakuon",
+      "ぱ_row"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ポ",
+      "row": "ぱ行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_po",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ポ",
+    "primaryAnswer": "po",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "handakuon",
+      "ぱ_row"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ぽ",
+      "row": "ぱ行",
+      "column": "お段"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_kya",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "きゃ",
+    "primaryAnswer": "kya",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_か"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "キャ",
+      "row": "か行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_kya",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "キャ",
+    "primaryAnswer": "kya",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_か"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "きゃ",
+      "row": "か行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_kyu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "きゅ",
+    "primaryAnswer": "kyu",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_か"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "キュ",
+      "row": "か行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_kyu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "キュ",
+    "primaryAnswer": "kyu",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_か"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "きゅ",
+      "row": "か行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_kyo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "きょ",
+    "primaryAnswer": "kyo",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_か"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "キョ",
+      "row": "か行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_kyo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "キョ",
+    "primaryAnswer": "kyo",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_か"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "きょ",
+      "row": "か行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_sha",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "しゃ",
+    "primaryAnswer": "sha",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_さ"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "シャ",
+      "row": "さ行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_sha",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "シャ",
+    "primaryAnswer": "sha",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_さ"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "しゃ",
+      "row": "さ行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_shu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "しゅ",
+    "primaryAnswer": "shu",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_さ"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "シュ",
+      "row": "さ行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_shu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "シュ",
+    "primaryAnswer": "shu",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_さ"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "しゅ",
+      "row": "さ行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_sho",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "しょ",
+    "primaryAnswer": "sho",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_さ"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ショ",
+      "row": "さ行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_sho",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ショ",
+    "primaryAnswer": "sho",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_さ"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "しょ",
+      "row": "さ行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_cha",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ちゃ",
+    "primaryAnswer": "cha",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_た"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "チャ",
+      "row": "た行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_cha",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "チャ",
+    "primaryAnswer": "cha",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_た"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ちゃ",
+      "row": "た行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_chu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ちゅ",
+    "primaryAnswer": "chu",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_た"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "チュ",
+      "row": "た行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_chu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "チュ",
+    "primaryAnswer": "chu",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_た"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ちゅ",
+      "row": "た行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_cho",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ちょ",
+    "primaryAnswer": "cho",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_た"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "チョ",
+      "row": "た行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_cho",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "チョ",
+    "primaryAnswer": "cho",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_た"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ちょ",
+      "row": "た行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_nya",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "にゃ",
+    "primaryAnswer": "nya",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_な"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ニャ",
+      "row": "な行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_nya",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ニャ",
+    "primaryAnswer": "nya",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_な"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "にゃ",
+      "row": "な行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_nyu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "にゅ",
+    "primaryAnswer": "nyu",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_な"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ニュ",
+      "row": "な行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_nyu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ニュ",
+    "primaryAnswer": "nyu",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_な"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "にゅ",
+      "row": "な行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_nyo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "にょ",
+    "primaryAnswer": "nyo",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_な"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ニョ",
+      "row": "な行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_nyo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ニョ",
+    "primaryAnswer": "nyo",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_な"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "にょ",
+      "row": "な行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_hya",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ひゃ",
+    "primaryAnswer": "hya",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_は"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ヒャ",
+      "row": "は行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_hya",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ヒャ",
+    "primaryAnswer": "hya",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_は"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ひゃ",
+      "row": "は行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_hyu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ひゅ",
+    "primaryAnswer": "hyu",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_は"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ヒュ",
+      "row": "は行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_hyu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ヒュ",
+    "primaryAnswer": "hyu",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_は"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ひゅ",
+      "row": "は行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_hyo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ひょ",
+    "primaryAnswer": "hyo",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_は"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ヒョ",
+      "row": "は行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_hyo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ヒョ",
+    "primaryAnswer": "hyo",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_は"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ひょ",
+      "row": "は行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_mya",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "みゃ",
+    "primaryAnswer": "mya",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_ま"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ミャ",
+      "row": "ま行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_mya",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ミャ",
+    "primaryAnswer": "mya",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_ま"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "みゃ",
+      "row": "ま行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_myu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "みゅ",
+    "primaryAnswer": "myu",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_ま"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ミュ",
+      "row": "ま行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_myu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ミュ",
+    "primaryAnswer": "myu",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_ま"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "みゅ",
+      "row": "ま行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_myo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "みょ",
+    "primaryAnswer": "myo",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_ま"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ミョ",
+      "row": "ま行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_myo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ミョ",
+    "primaryAnswer": "myo",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_ま"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "みょ",
+      "row": "ま行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_rya",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "りゃ",
+    "primaryAnswer": "rya",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_ら"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "リャ",
+      "row": "ら行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_rya",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "リャ",
+    "primaryAnswer": "rya",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_ら"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "りゃ",
+      "row": "ら行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_ryu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "りゅ",
+    "primaryAnswer": "ryu",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_ら"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "リュ",
+      "row": "ら行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_ryu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "リュ",
+    "primaryAnswer": "ryu",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_ら"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "りゅ",
+      "row": "ら行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_ryo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "りょ",
+    "primaryAnswer": "ryo",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_ら"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "リョ",
+      "row": "ら行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_ryo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "リョ",
+    "primaryAnswer": "ryo",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_ら"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "りょ",
+      "row": "ら行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_gya",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ぎゃ",
+    "primaryAnswer": "gya",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_が"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ギャ",
+      "row": "が行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_gya",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ギャ",
+    "primaryAnswer": "gya",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_が"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ぎゃ",
+      "row": "が行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_gyu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ぎゅ",
+    "primaryAnswer": "gyu",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_が"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ギュ",
+      "row": "が行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_gyu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ギュ",
+    "primaryAnswer": "gyu",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_が"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ぎゅ",
+      "row": "が行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_gyo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ぎょ",
+    "primaryAnswer": "gyo",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_が"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ギョ",
+      "row": "が行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_gyo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ギョ",
+    "primaryAnswer": "gyo",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_が"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ぎょ",
+      "row": "が行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_ja",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "じゃ",
+    "primaryAnswer": "ja",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_ざ"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ジャ",
+      "row": "ざ行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_ja",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ジャ",
+    "primaryAnswer": "ja",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_ざ"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "じゃ",
+      "row": "ざ行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_ju",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "じゅ",
+    "primaryAnswer": "ju",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_ざ"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ジュ",
+      "row": "ざ行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_ju",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ジュ",
+    "primaryAnswer": "ju",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_ざ"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "じゅ",
+      "row": "ざ行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_jo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "じょ",
+    "primaryAnswer": "jo",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_ざ"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ジョ",
+      "row": "ざ行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_jo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ジョ",
+    "primaryAnswer": "jo",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_ざ"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "じょ",
+      "row": "ざ行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_bya",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "びゃ",
+    "primaryAnswer": "bya",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_ば"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ビャ",
+      "row": "ば行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_bya",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ビャ",
+    "primaryAnswer": "bya",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_ば"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "びゃ",
+      "row": "ば行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_byu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "びゅ",
+    "primaryAnswer": "byu",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_ば"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ビュ",
+      "row": "ば行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_byu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ビュ",
+    "primaryAnswer": "byu",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_ば"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "びゅ",
+      "row": "ば行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_byo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "びょ",
+    "primaryAnswer": "byo",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_ば"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ビョ",
+      "row": "ば行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_byo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ビョ",
+    "primaryAnswer": "byo",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_ば"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "びょ",
+      "row": "ば行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_pya",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ぴゃ",
+    "primaryAnswer": "pya",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_ぱ"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ピャ",
+      "row": "ぱ行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_pya",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ピャ",
+    "primaryAnswer": "pya",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_ぱ"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ぴゃ",
+      "row": "ぱ行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_pyu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ぴゅ",
+    "primaryAnswer": "pyu",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_ぱ"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ピュ",
+      "row": "ぱ行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_pyu",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ピュ",
+    "primaryAnswer": "pyu",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_ぱ"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ぴゅ",
+      "row": "ぱ行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "hiragana_pyo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ぴょ",
+    "primaryAnswer": "pyo",
+    "alternativeAnswers": [],
+    "tags": [
+      "hiragana",
+      "youon",
+      "youon_ぱ"
+    ],
+    "metadata": {
+      "kanaType": "hiragana",
+      "katakanaPair": "ピョ",
+      "row": "ぱ行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  },
+  {
+    "id": "katakana_pyo",
+    "moduleId": "kana_basic",
+    "itemType": "kana",
+    "displayText": "ピョ",
+    "primaryAnswer": "pyo",
+    "alternativeAnswers": [],
+    "tags": [
+      "katakana",
+      "youon",
+      "youon_ぱ"
+    ],
+    "metadata": {
+      "kanaType": "katakana",
+      "hiraganaPair": "ぴょ",
+      "row": "ぱ行",
+      "column": "拗音"
+    },
+    "contentVersion": "kana_basic_1.0.0"
+  }
+]

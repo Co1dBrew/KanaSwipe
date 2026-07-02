@@ -1,9 +1,10 @@
 import Foundation
 
 struct StatsService {
-    static func snapshot(store: LocalLearningStore, items: [LearningItem], moduleId: String) -> StatsSnapshot {
+    /// now 可注入：统计的“今天/昨天/连续天数”都以日历日界切分，
+    /// 固定时钟才能确定性测试午夜边界（生产调用走默认值）。
+    static func snapshot(store: LocalLearningStore, items: [LearningItem], moduleId: String, now: Date = Date()) -> StatsSnapshot {
         let calendar = Calendar.current
-        let now = Date()
         let todayStart = calendar.startOfDay(for: now)
         let yesterdayStart = calendar.date(byAdding: .day, value: -1, to: todayStart) ?? todayStart
 
@@ -35,7 +36,7 @@ struct StatsService {
             todayCompleted: todayAttempts.count,
             todayCorrectRate: correctRate(todayAttempts),
             yesterdayCorrectRate: correctRate(yesterdayAttempts),
-            streakDays: streakDays(from: moduleAttempts),
+            streakDays: streakDays(from: moduleAttempts, now: now),
             totalAttempts: moduleAttempts.count,
             masteredCount: mastered,
             totalItems: items.count,
@@ -56,12 +57,12 @@ struct StatsService {
         return attempts.reduce(0) { $0 + $1.responseTimeMs } / attempts.count
     }
 
-    private static func streakDays(from attempts: [PracticeAttempt]) -> Int {
+    private static func streakDays(from attempts: [PracticeAttempt], now: Date) -> Int {
         guard !attempts.isEmpty else { return 0 }
 
         let calendar = Calendar.current
         let daysWithAttempts = Set(attempts.map { calendar.startOfDay(for: $0.createdAt) })
-        var cursor = calendar.startOfDay(for: Date())
+        var cursor = calendar.startOfDay(for: now)
         var streak = 0
 
         if !daysWithAttempts.contains(cursor) {

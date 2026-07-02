@@ -6,19 +6,48 @@ struct KanaBasicModule: LearningModule {
     let version = "1.0.0"
     let supportedQuestionTypes: [QuestionType] = [.swipeKanaToReading, .multipleChoice]
 
-    // 内容在初始化时构建一次并建立索引，避免每次 loadItems()/item(withId:) 重新生成 92 条数据。
+    // 内容在初始化时构建一次并建立索引，避免每次 loadItems()/item(withId:) 重新生成数据。
     private let allItems: [LearningItem]
     private let itemsById: [String: LearningItem]
+    // 易混淆组（PDM §8.3 / §15.4）与“每个假名的同组兄弟 id”映射，用于易混淆专项与干扰项。
+    private let confusionGroups: [ConfusionGroup]
+    private let confusionSiblingsByItemId: [String: [String]]
 
     init() {
-        let items = Self.syllables.flatMap { syllable in
-            [
-                Self.makeItem(syllable: syllable, kanaType: "hiragana"),
-                Self.makeItem(syllable: syllable, kanaType: "katakana")
-            ]
-        }
+        // 优先从内容包 JSON 加载（PDM §10.9）；加载失败时回退到内置数据，保证 item_id 不变、离线可用。
+        // 用闭包而非未应用方法引用：隔离方法的函数值转换会触发 Swift 6 并发警告。
+        let items = ContentService.items(moduleId: "kana_basic", fallback: { Self.builtInItems() })
         self.allItems = items
         self.itemsById = Dictionary(uniqueKeysWithValues: items.map { ($0.id, $0) })
+
+        let groups = ContentPackLoader.loadConfusionGroups(moduleId: "kana_basic")
+        self.confusionGroups = groups
+        self.confusionSiblingsByItemId = Self.buildSiblings(from: groups)
+    }
+
+    /// 每个 item → 同一混淆组内的其他 item id（跨其所属的所有组，去重）。
+    private static func buildSiblings(from groups: [ConfusionGroup]) -> [String: [String]] {
+        var map: [String: [String]] = [:]
+        for group in groups {
+            for id in group.itemIds {
+                let others = group.itemIds.filter { $0 != id }
+                map[id, default: []].append(contentsOf: others)
+            }
+        }
+        return map.mapValues { ids in
+            var seen = Set<String>()
+            return ids.filter { seen.insert($0).inserted }
+        }
+    }
+
+    /// 内置兜底内容：与内容包 `kana_basic_items.json` 完全一致（同 id / metadata / tags）。
+    static func builtInItems() -> [LearningItem] {
+        syllables.flatMap { syllable in
+            [
+                makeItem(syllable: syllable, kanaType: "hiragana"),
+                makeItem(syllable: syllable, kanaType: "katakana")
+            ]
+        }
     }
 
     private static let syllables: [KanaSyllable] = [
@@ -75,7 +104,13 @@ struct KanaBasicModule: LearningModule {
     }
 
     func generateQuestions(context: PracticeContext) -> [PracticeQuestion] {
-        let items = selectableItems(for: context.settings.scope)
+        // 易混淆专项独立于普通分组筛选：从预设混淆组取题（PDM §15.4）。
+        let items: [LearningItem]
+        if context.sessionType == .confusion {
+            items = confusionDrillItems(scope: context.settings.scope)
+        } else {
+            items = selectableItems(scope: context.settings.scope, groups: context.settings.kanaGroups)
+        }
         guard !items.isEmpty else { return [] }
 
         let selectedItems = selectItems(items: items, context: context)
@@ -83,12 +118,15 @@ struct KanaBasicModule: LearningModule {
         var previousCorrectDirection: SwipeDirection?
 
         return selectedItems.map { item in
+            // 专项模式优先用“同组兄弟”的读音作干扰项，让选项正是最易混淆的那几个。
+            let priority = context.sessionType == .confusion ? confusionSiblingReadings(for: item.id) : []
             let question = makeQuestion(
                 for: item,
                 allItems: items,
                 progress: context.progressByItemId[item.id],
                 directionCounts: directionCounts,
-                previousCorrectDirection: previousCorrectDirection
+                previousCorrectDirection: previousCorrectDirection,
+                priorityDistractors: priority
             )
             if let direction = question.correctDirection {
                 directionCounts[direction, default: 0] += 1
@@ -96,6 +134,17 @@ struct KanaBasicModule: LearningModule {
             }
             return question
         }
+    }
+
+    /// 出现在任一预设混淆组、且符合当前假名类型（平/片）的假名。
+    func confusionDrillItems(scope: KanaPracticeScope) -> [LearningItem] {
+        let ids = Set(confusionGroups.flatMap(\.itemIds))
+        return allItems.filter { ids.contains($0.id) && matchesScope($0, scope) }
+    }
+
+    /// 某假名在其所属混淆组内的兄弟读音（去重），用作专项干扰项。
+    func confusionSiblingReadings(for itemId: String) -> [String] {
+        (confusionSiblingsByItemId[itemId] ?? []).compactMap { itemsById[$0]?.primaryAnswer }
     }
 
     func evaluate(question: PracticeQuestion, answer: UserAnswer) -> EvaluationResult {
@@ -116,14 +165,22 @@ struct KanaBasicModule: LearningModule {
         itemsById[itemId]
     }
 
-    func selectableItems(for scope: KanaPracticeScope) -> [LearningItem] {
+    /// 按假名类型（平/片/混合）与字符集分组（清音/浊音/半浊音/拗音）联合筛选（PDM §5.2）。
+    func selectableItems(scope: KanaPracticeScope, groups: Set<KanaGroup>) -> [LearningItem] {
+        let groupTags = Set(groups.map(\.tag))
+        return allItems.filter { item in
+            matchesScope(item, scope) && item.tags.contains(where: groupTags.contains)
+        }
+    }
+
+    private func matchesScope(_ item: LearningItem, _ scope: KanaPracticeScope) -> Bool {
         switch scope {
         case .hiragana:
-            return allItems.filter { $0.hasTag("hiragana") }
+            return item.hasTag("hiragana")
         case .katakana:
-            return allItems.filter { $0.hasTag("katakana") }
+            return item.hasTag("katakana")
         case .mixed:
-            return allItems
+            return true
         }
     }
 
@@ -135,7 +192,7 @@ struct KanaBasicModule: LearningModule {
     ) -> PracticeQuestion {
         makeQuestion(
             for: item,
-            allItems: allItems ?? selectableItems(for: .mixed),
+            allItems: allItems ?? selectableItems(scope: .mixed, groups: Set(KanaGroup.allCases)),
             progress: progress,
             directionCounts: [:],
             previousCorrectDirection: avoidDirection
@@ -150,7 +207,7 @@ struct KanaBasicModule: LearningModule {
     ) -> PracticeQuestion {
         makeQuestion(
             for: item,
-            allItems: selectableItems(for: settings.scope),
+            allItems: selectableItems(scope: settings.scope, groups: settings.kanaGroups),
             progress: progress,
             avoidDirection: direction
         )
@@ -198,7 +255,7 @@ struct KanaBasicModule: LearningModule {
             }
         }
 
-        if context.sessionType == .free || context.sessionType == .speed {
+        if context.sessionType == .free || context.sessionType == .speed || context.sessionType == .confusion {
             return repeatedSelection(from: items.shuffled(), count: target)
         }
 
@@ -253,13 +310,19 @@ struct KanaBasicModule: LearningModule {
         allItems: [LearningItem],
         progress: UserItemProgress?,
         directionCounts: [SwipeDirection: Int],
-        previousCorrectDirection: SwipeDirection?
+        previousCorrectDirection: SwipeDirection?,
+        priorityDistractors: [String] = []
     ) -> PracticeQuestion {
         let correctDirection = balancedDirection(
             counts: directionCounts,
             avoiding: previousCorrectDirection
         )
-        let distractors = makeDistractors(for: item, allItems: allItems, progress: progress)
+        let distractors = makeDistractors(
+            for: item,
+            allItems: allItems,
+            progress: progress,
+            priorityReadings: priorityDistractors
+        )
         var remainingDirections = SwipeDirection.allCases.filter { $0 != correctDirection }.shuffled()
 
         let correct = AnswerOption(
@@ -293,12 +356,17 @@ struct KanaBasicModule: LearningModule {
     private func makeDistractors(
         for item: LearningItem,
         allItems: [LearningItem],
-        progress: UserItemProgress?
+        progress: UserItemProgress?,
+        priorityReadings: [String] = []
     ) -> [String] {
         var answers: [String] = []
 
+        // 专项模式的同组兄弟读音优先（PDM §8.1 规则 5 的强化版）。
+        answers.append(contentsOf: priorityReadings)
+
+        // 过滤空键防御历史脏数据（早期超时曾把空串写入混淆表），空读音不能作为选项。
         let confused = progress?.confusionMap
-            .filter { $0.key != item.primaryAnswer }
+            .filter { !$0.key.isEmpty && $0.key != item.primaryAnswer }
             .sorted { $0.value > $1.value }
             .map(\.key) ?? []
         answers.append(contentsOf: confused)

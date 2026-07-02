@@ -6,7 +6,7 @@ struct HomeView: View {
     let module: KanaBasicModule
 
     private var items: [LearningItem] {
-        module.selectableItems(for: store.settings.scope)
+        module.selectableItems(scope: store.settings.scope, groups: store.settings.kanaGroups)
     }
 
     private var stats: StatsSnapshot {
@@ -30,6 +30,20 @@ struct HomeView: View {
         }
         .background(AppTheme.page.ignoresSafeArea())
         .navigationTitle("KanaSwipe")
+        .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                NavigationLink(value: AppRoute.stats(moduleId: module.id)) {
+                    Image(systemName: "chart.bar.fill")
+                }
+                .accessibilityLabel("学习统计")
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                NavigationLink(value: AppRoute.moduleCenter) {
+                    Image(systemName: "square.stack.3d.up.fill")
+                }
+                .accessibilityLabel("模块中心")
+            }
+        }
     }
 
     private var header: some View {
@@ -98,6 +112,11 @@ struct HomeView: View {
 
             NavigationLink(value: AppRoute.practice(moduleId: module.id, sessionType: .free)) {
                 quickAction(title: "自由练习", systemImage: "shuffle", tint: AppTheme.violet)
+            }
+            .buttonStyle(.plain)
+
+            NavigationLink(value: AppRoute.practice(moduleId: module.id, sessionType: .speed)) {
+                quickAction(title: "极速模式", systemImage: "bolt.fill", tint: AppTheme.amber)
             }
             .buttonStyle(.plain)
         }

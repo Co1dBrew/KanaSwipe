@@ -1,0 +1,10 @@
+{
+  "groups": [
+    { "id": "shi_chi_tsu", "reason": "读音相近", "itemIds": ["hiragana_shi", "hiragana_chi", "hiragana_tsu"] },
+    { "id": "sa_ki", "reason": "形状相近", "itemIds": ["hiragana_sa", "hiragana_ki"] },
+    { "id": "nu_me", "reason": "形状相近", "itemIds": ["hiragana_nu", "hiragana_me"] },
+    { "id": "ne_re_wa", "reason": "形状相近", "itemIds": ["hiragana_ne", "hiragana_re", "hiragana_wa"] },
+    { "id": "katakana_shi_tsu_so_n", "reason": "形状相近", "itemIds": ["katakana_shi", "katakana_tsu", "katakana_so", "katakana_n"] },
+    { "id": "katakana_ku_ke", "reason": "形状相近", "itemIds": ["katakana_ku", "katakana_ke"] }
+  ]
+}

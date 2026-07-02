@@ -1,0 +1,14 @@
+{
+  "moduleId": "kana_basic",
+  "moduleName": "五十音基础",
+  "version": "1.0.0",
+  "locale": "zh-Hans",
+  "supportedQuestionTypes": [
+    "swipeKanaToReading",
+    "multipleChoice"
+  ],
+  "contentFiles": [
+    "kana_basic_items.json",
+    "kana_basic_confusion.json"
+  ]
+}

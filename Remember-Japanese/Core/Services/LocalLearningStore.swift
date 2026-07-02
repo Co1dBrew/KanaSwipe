@@ -1,9 +1,11 @@
 import Foundation
 import Combine
 
+/// 学习数据的可观察门面：内存中持有全量状态供 SwiftUI/统计使用，
+/// 持久化委托给注入的后端（P10 Repository 抽象——业务层不再直接依赖 UserDefaults）。
 final class LocalLearningStore: ObservableObject {
     @Published var settings: PracticeSettings {
-        didSet { saveSettings() }
+        didSet { settingsPersistence.saveSettings(settings) }
     }
 
     @Published private(set) var userId: String
@@ -11,57 +13,58 @@ final class LocalLearningStore: ObservableObject {
     @Published private(set) var attempts: [PracticeAttempt]
     @Published private(set) var sessions: [PracticeSession]
 
-    // 设置与学习数据分键存储：调整设置时只重写很小的设置数据，
-    // 不再每次 Stepper 变化都把不断增长的答题记录整体重新编码。
-    private let settingsKey = "kanaSwipe.settings.v1"
-    private let dataKey = "kanaSwipe.learningData.v1"
-    private let legacyKey = "kanaSwipe.localLearningStore.v1"
-    private let userDefaults: UserDefaults
+    private let settingsPersistence: SettingsPersisting
+    private let dataPersistence: LearningDataPersisting
 
-    init(userDefaults: UserDefaults = .standard) {
-        self.userDefaults = userDefaults
+    /// 依赖注入主初始化器：设置与学习数据可分别指定后端。
+    init(settingsPersistence: SettingsPersisting, dataPersistence: LearningDataPersisting) {
+        self.settingsPersistence = settingsPersistence
+        self.dataPersistence = dataPersistence
 
-        let decoder = JSONDecoder.appDecoder
+        self.settings = settingsPersistence.loadSettings() ?? PracticeSettings()
 
-        // 兼容早期单键存储：若新键缺失则尝试从旧合并键迁移一次。
-        let legacy = userDefaults.data(forKey: legacyKey)
-            .flatMap { try? decoder.decode(PersistedState.self, from: $0) }
-
-        if
-            let data = userDefaults.data(forKey: settingsKey),
-            let storedSettings = try? decoder.decode(PracticeSettings.self, from: data)
-        {
-            settings = storedSettings
+        if let snapshot = dataPersistence.load() {
+            userId = snapshot.userId
+            progressByItemId = snapshot.progressByItemId
+            attempts = snapshot.attempts
+            sessions = snapshot.sessions
         } else {
-            settings = legacy?.settings ?? PracticeSettings()
-        }
-
-        if
-            let data = userDefaults.data(forKey: dataKey),
-            let storedData = try? decoder.decode(PersistedData.self, from: data)
-        {
-            userId = storedData.userId
-            progressByItemId = storedData.progressByItemId
-            attempts = storedData.attempts
-            sessions = storedData.sessions
-        } else if let legacy {
-            userId = legacy.userId
-            progressByItemId = legacy.progressByItemId
-            attempts = legacy.attempts
-            sessions = legacy.sessions
-        } else {
-            userId = UUID().uuidString
+            let fresh = LearningSnapshot.fresh()
+            userId = fresh.userId
             progressByItemId = [:]
             attempts = []
             sessions = []
+            // 立即落盘，保证匿名 userId 跨启动稳定。
+            dataPersistence.replaceAll(fresh)
         }
 
-        // 首次启动或迁移后落盘到新键，并清理旧合并键。
-        saveSettings()
-        saveData()
-        if legacy != nil {
-            userDefaults.removeObject(forKey: legacyKey)
+        // 容错解码补齐新字段后立即回写，与抽象前行为一致。
+        settingsPersistence.saveSettings(settings)
+    }
+
+    /// UserDefaults 后端（测试与迁移源使用；生产走 `init()`）。
+    convenience init(userDefaults: UserDefaults) {
+        let persistence = UserDefaultsPersistence(userDefaults: userDefaults)
+        self.init(settingsPersistence: persistence, dataPersistence: persistence)
+    }
+
+    /// 生产入口（P10-Step2）：学习数据走 SwiftData（真增量写入），设置仍留 UserDefaults；
+    /// 首启自动从 UserDefaults 一次性迁移旧学习数据（源数据保留作回滚备份）。
+    /// SwiftData 容器创建失败时整体回退 UserDefaults 后端，保证可用性不回退。
+    convenience init() {
+        let userDefaultsBackend = UserDefaultsPersistence(userDefaults: .standard)
+
+        if let swiftData = try? SwiftDataPersistence() {
+            LearningDataMigrator.migrateIfNeeded(from: userDefaultsBackend, to: swiftData)
+            self.init(settingsPersistence: userDefaultsBackend, dataPersistence: swiftData)
+        } else {
+            self.init(settingsPersistence: userDefaultsBackend, dataPersistence: userDefaultsBackend)
         }
+    }
+
+    /// 是否已有学习记录——用于判断是否老用户，避免对老用户重复显示新手引导（PDM §6.2）。
+    var hasLearningData: Bool {
+        !attempts.isEmpty || !progressByItemId.isEmpty
     }
 
     func progress(for item: LearningItem) -> UserItemProgress {
@@ -77,71 +80,24 @@ final class LocalLearningStore: ObservableObject {
     func recordAttempt(_ attempt: PracticeAttempt, progress updatedProgress: UserItemProgress) {
         attempts.append(attempt)
         progressByItemId[updatedProgress.itemId] = updatedProgress
-        saveData()
+        dataPersistence.appendAttempt(attempt)
+        dataPersistence.upsertProgress(updatedProgress)
     }
 
     func finishSession(_ session: PracticeSession) {
         sessions.append(session)
-        saveData()
+        dataPersistence.appendSession(session)
     }
 
     func resetLearningData(keepingSettings: Bool = true) {
-        userId = UUID().uuidString
+        let fresh = LearningSnapshot.fresh()
+        userId = fresh.userId
         progressByItemId = [:]
         attempts = []
         sessions = []
         if !keepingSettings {
             settings = PracticeSettings()
         }
-        saveData()
-    }
-
-    private func saveSettings() {
-        guard let data = try? JSONEncoder.appEncoder.encode(settings) else { return }
-        userDefaults.set(data, forKey: settingsKey)
-    }
-
-    private func saveData() {
-        let data = PersistedData(
-            userId: userId,
-            progressByItemId: progressByItemId,
-            attempts: attempts,
-            sessions: sessions
-        )
-
-        guard let encoded = try? JSONEncoder.appEncoder.encode(data) else { return }
-        userDefaults.set(encoded, forKey: dataKey)
-    }
-}
-
-private struct PersistedData: Codable {
-    let userId: String
-    let progressByItemId: [String: UserItemProgress]
-    let attempts: [PracticeAttempt]
-    let sessions: [PracticeSession]
-}
-
-// 旧版单键存储格式，仅用于一次性迁移。
-private struct PersistedState: Codable {
-    let userId: String
-    let settings: PracticeSettings
-    let progressByItemId: [String: UserItemProgress]
-    let attempts: [PracticeAttempt]
-    let sessions: [PracticeSession]
-}
-
-extension JSONEncoder {
-    static var appEncoder: JSONEncoder {
-        let encoder = JSONEncoder()
-        encoder.dateEncodingStrategy = .iso8601
-        return encoder
-    }
-}
-
-extension JSONDecoder {
-    static var appDecoder: JSONDecoder {
-        let decoder = JSONDecoder()
-        decoder.dateDecodingStrategy = .iso8601
-        return decoder
+        dataPersistence.replaceAll(fresh)
     }
 }

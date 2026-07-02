@@ -46,7 +46,9 @@ struct SimpleReviewScheduler: ReviewScheduler {
                 updated.masteryLevel = max(0, updated.masteryLevel - 1)
             }
 
-            if result.selectedAnswer != result.correctAnswer {
+            // 只记录真实选择的混淆读音：极速模式超时的 selectedAnswer 为空串，
+            // 写入会污染混淆表（错题本徽标、统计页、干扰项都会出现空读音）。
+            if !result.selectedAnswer.isEmpty, result.selectedAnswer != result.correctAnswer {
                 updated.confusionMap[result.selectedAnswer, default: 0] += 1
             }
         }

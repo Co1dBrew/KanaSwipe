@@ -1,0 +1,29 @@
+# KanaSwipe CI：全量单测 ×3 次迭代（R16 确定性审计结论固化为常规跑法）。
+# 注意：项目 deployment target 为 iOS 26.5，需要带 Xcode 26.6+/iOS 26 模拟器的 runner
+# （GitHub 托管镜像若尚未提供，请改用 self-hosted runner 或调整 XCODE_APP）。
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    env:
+      XCODE_APP: /Applications/Xcode_26.6.app
+      SIMULATOR_NAME: iPhone 17
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          if [ -d "$XCODE_APP" ]; then
+            sudo xcode-select -s "$XCODE_APP"
+          fi
+          xcodebuild -version
+
+      - name: Run tests (3 iterations)
+        run: bash Scripts/test.sh

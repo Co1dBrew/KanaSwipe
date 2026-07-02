@@ -10,7 +10,7 @@ struct KanaChartView: View {
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: 5)
 
     private var items: [LearningItem] {
-        module.selectableItems(for: selectedScope)
+        module.selectableItems(scope: selectedScope, groups: store.settings.kanaGroups)
     }
 
     var body: some View {
@@ -69,13 +69,12 @@ struct KanaChartView: View {
                     .frame(maxWidth: .infinity)
                     .frame(height: 76)
                     .background(statusColor(progress.status).opacity(0.14), in: RoundedRectangle(cornerRadius: 8))
-                    .overlay(alignment: .topTrailing) {
-                        if progress.wrongCount > 0 {
-                            Circle()
-                                .fill(AppTheme.coral)
-                                .frame(width: 8, height: 8)
-                                .padding(7)
-                        }
+                    .overlay(alignment: .topLeading) {
+                        // 非颜色状态提示（PDM §13.4）：图标区分状态，色弱也可辨。
+                        Image(systemName: progress.status.systemImage)
+                            .font(.system(size: 10, weight: .bold))
+                            .foregroundStyle(statusColor(progress.status))
+                            .padding(6)
                     }
                     .overlay(
                         RoundedRectangle(cornerRadius: 8)
@@ -90,21 +89,21 @@ struct KanaChartView: View {
 
     private var legend: some View {
         HStack(spacing: 10) {
-            legendItem("未学习", color: AppTheme.secondaryInk)
-            legendItem("学习中", color: AppTheme.blue)
-            legendItem("易错", color: AppTheme.coral)
-            legendItem("已掌握", color: AppTheme.mint)
+            legendItem(.new)
+            legendItem(.learning)
+            legendItem(.fragile)
+            legendItem(.mastered)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.top, 4)
     }
 
-    private func legendItem(_ title: String, color: Color) -> some View {
+    private func legendItem(_ status: MasteryStatus) -> some View {
         HStack(spacing: 5) {
-            Circle()
-                .fill(color)
-                .frame(width: 8, height: 8)
-            Text(title)
+            Image(systemName: status.systemImage)
+                .font(.caption2.weight(.bold))
+                .foregroundStyle(statusColor(status))
+            Text(status.title)
                 .font(.caption2)
                 .foregroundStyle(AppTheme.secondaryInk)
         }

@@ -629,6 +629,11 @@ App
 - 底部可选显示当前模式，例如“平假名清音”。
 
 > 实现约定（v1.2）：进度条与题号的**分母固定为本轮宣告的题量**；§7.4 错题回收插入的题目视为“附加题”，只会延后本轮结束，不改变分母，进度条永不回退。（修复了回收插入导致 “7/20 → 7/21” 进度回退的缺陷。）
+>
+> 修订（R19/R20 用户反馈，R20 取代 R19 的“达标截断”方案）：
+> - **回收附加题一道不删**：本轮总量 = 宣告题量 + 回收插入的错题附加题，全部答完才结算（每日练习即“每日剩余题量 + 今日错题”）。
+> - **剩余题数如实显示**：进度文案改为“剩余 N 题”，答错插入回收题时剩余数即时 +1，用户始终能看到还要练多少（取代原先固定分母的 “7 / 20”——固定分母会让附加题不可见，造成“练不完”的困惑）。
+> - **单退出按钮 + 退出先总结**：练习页只保留左上角一个退出按钮（移除右上 ✕ 与系统返回并存的冗余）；已作答时退出先显示本次总结，学习记录不会静默丢弃。
 
 推荐视觉层级：
 
@@ -1944,12 +1949,12 @@ KanaSwipe 的核心不是做一个复杂的日语课程，而是先把“五十�
 | 本地数据存储（§11.1） | ✅ 已实现（UserDefaults） | 设置与学习数据分键存储；后续建议迁移 SwiftData |
 | 朗读读音 + 语速（§13.3） | ✅ 已实现 | 划动后日语 TTS 朗读当前假名，可开关；语速 0.5–1.25 倍，默认 0.75 |
 | 深色模式适配（§13.4） | ✅ 已实现 | `AppTheme` 全部颜色随系统浅色/深色自适应 |
-| 极速模式限时（§5.4） | ⏸ 推迟（架构预留） | `SessionType.speed` 已存在 |
+| 极速模式限时（§5.4） | ✅ 已实现（迭代 R2） | 每题限时默认 3s（可设 2–5s），超时自动判错（无方向）、答对即下一题、不回收、结果页展示超时数 |
 | 学习/卡片模式（§5.5） | ⏸ 部分 | 假名表详情页已呈现假名+读音+行列+平片对照；独立翻卡流程推迟 |
-| 新用户引导（§6.2） | ⏸ 推迟 | 默认配置已满足 §16.3，可直接开练 |
-| 浊音/半浊音/拗音、自由练习子范围（§5.2/§12.2） | ⏸ 推迟 | 当前仅清音；`tags` 设计已支持扩展 |
-| 声音反馈（§13.3） | ⏸ 推迟 | 设置项显示“即将推出”，待音频资源 |
-| Feature Flag（§10.10）/ 内容包（§10.9）/ Module Center（§9.2）/ 独立统计页 | ⏸ 推迟 | 单模块阶段可接受，见 §26.5/§26.6 |
+| 新用户引导（§6.2） | ✅ 已实现（迭代 R2） | `@AppStorage("hasCompletedOnboarding")` 三步引导；老用户（已有学习数据）跳过；设置可重置 |
+| 浊音/半浊音/拗音、自由练习子范围（§5.2/§12.2） | ✅ 已实现（迭代 R5） | 内容包扩至 208 项（清音92/浊音40/半浊音10/拗音66）；`KanaGroup` + 设置“练习字符范围”，默认仅清音 |
+| 声音反馈（§13.3） | ⏸ 推迟 | 待音频资源 |
+| Feature Flag（§10.10）✅ R3 / 内容包（§10.9）✅ R4 / Module Center（§9.2）✅ R3 / 独立统计页 ✅ R7 | 已实现 | 统计页支持按模块/时间范围/练习模式，含 7 天趋势与高频混淆（§10.14） |
 
 ### 26.2 本次评审已修复的缺陷
 
@@ -1984,20 +1989,39 @@ KanaSwipe 的核心不是做一个复杂的日语课程，而是先把“五十�
 
 ### 26.5 加入第二个模块前的前置项（防止 §18.4 陷阱扩大）
 
-- 落地 **Feature Flag**（§10.10）控制模块显隐与灰度。
-- 落地 **内容包 / ContentProvider 从 JSON 加载**（§10.9），并据此将 `LearningModule` 的 `loadContent/generateQuestions` 改为 `async throws`、补 `makeReviewPlan`（§10.6）。
-- 抽出 **Module Center 与模块注册表**（§9.2/§10.3），让首页模块列表数据驱动。
+- ✅（R3）落地 **Feature Flag**（§10.10）控制模块显隐与灰度：`FeatureFlags` + `ModuleRegistry`。
+- ✅（R4）落地 **内容包 / ContentProvider 从 JSON 加载**（§10.9）：`ContentPackLoader` / `ContentService`，`KanaBasicModule` 优先内容包、失败回退，item_id 稳定。仍待：将 `LearningModule` 的 `loadContent/generateQuestions` 改为 `async throws`、补 `makeReviewPlan`（§10.6）——目前协议仍同步，接入远程内容时再迁移。
+- ✅（R3）抽出 **Module Center 与模块注册表**（§9.2/§10.3）：`ModuleCenterView` 数据驱动，未开放模块显示“即将推出”。
 
 ### 26.6 后续建议（按优先级，尚未实现）
 
+> 迭代进度（R1/R2）：以下若干项已完成，保留原文以便对照，完成项在行尾标注 ✅。完整轮次记录见仓库根目录 `DEV_PROGRESS.md`。
+
 | 优先级 | 项 | 说明 |
 |---|---|---|
-| 高 | 单元测试 | 为 `SimpleReviewScheduler`（等级/间隔/平均反应时间）、`KanaBasicModule` 干扰项去重与方向均衡、`StatsService` 连续天数补测试用例（§24 测试用例文档） |
-| 中 | 存储迁移 SwiftData/SQLite | `attempts` 在 UserDefaults 中无限增长，长期有体积/内存风险（§11.1）；迁移后可支持按时间/题型/itemType 的统计维度（§10.14） |
+| 高 | 单元测试 ✅（R1） | 已建 `Remember-JapaneseTests` target 与共享 scheme，41 个用例覆盖 `SimpleReviewScheduler`（等级/间隔/平均反应时间/混淆）、`KanaBasicModule`（干扰项去重、方向均衡、错题池）、`StatsService`（互斥/分母/连续天数）、`PracticeSettings` 持久化与容错解码、`PracticeViewModel`（进度分母、回收、极速）。`xcodebuild test` 可跑通 |
+| 中 | 存储迁移 SwiftData/SQLite ✅（R17/R18） | 分两步落地：R17 抽 `SettingsPersisting`/`LearningDataPersisting`/`LearningDataMigrator`（业务层与 UserDefaults 解耦，行为零变化）；R18 `SwiftDataPersistence`（@Model 逐字段列映射 + 真增量写入，消除每题全量重编码风险），生产 `LocalLearningStore()` 首启自动从 UserDefaults 一次性迁移（源数据保留作回滚备份，迁移幂等），SwiftData 不可用时回退 UserDefaults。设置仍留 UserDefaults（体量小 + 已有容错解码）。关键可查询字段已建列，为按时间/题型统计维度（§10.14）预留 |
 | 中 | 今日构成严格化 | 按 target 显式分配 50/30/20 名额，并定义“近期错题”的时间窗/准确率阈值（§5.1） |
-| 中 | 浊音/半浊音/拗音内容 + 自由练习子范围 + 易混淆专项 | 依赖 `tags` 扩展与 `KanaConfusionGroups` 数据（§5.2/§12.2/§15.4） |
+| 中 | 浊音/半浊音/拗音内容 + 自由练习子范围 ✅（R5） + 易混淆专项 ✅（R6） | 内容包扩至 208 项、`KanaGroup` 子范围；易混淆专项基于 `kana_basic_confusion.json`，干扰项优先同组兄弟（§5.2/§12.2/§15.4） |
 | 中 | `@Observable` 迁移 | `LocalLearningStore` / `PracticeViewModel` 从 `ObservableObject` 迁移到 iOS 17 `@Observable`，按属性精细失效；并将首页 `StatsService.snapshot` 结果在 `body` 内缓存一次后下传，减少重复计算 |
-| 中 | 新用户引导（§6.2） | `@AppStorage("hasCompletedOnboarding")` 三步流程：目标 → 内容 → 进入首轮 |
-| 低 | 极速模式限时（§5.4）、学习翻卡模式（§5.5）、独立统计页 | 架构已预留，按路线图推进 |
-| 低 | 假名表掌握状态补非颜色提示（§13.4） | 每格加 SF Symbol，图例配对图标；可选补“基本掌握”第 5 态 |
-| 低 | `ReviewScheduler` 依赖注入 | `PracticeViewModel` 增加可注入 `PracticeEngine`/scheduler 的初始化器，便于测试与算法 A/B（§10.13 / D4） |
+| 中 | 新用户引导（§6.2）✅（R2） | `@AppStorage("hasCompletedOnboarding")` 三步流程：欢迎 → 目标预设 → 练习范围；老用户跳过；设置可重置 |
+| 低 | 极速模式限时（§5.4）✅（R2）、独立统计页 ✅（R7）、学习翻卡模式（§5.5） | 极速模式、统计页已落地；学习翻卡模式仍按路线图推进 |
+| 低 | 假名表掌握状态补非颜色提示（§13.4）✅（R8） | 每格左上角状态 SF Symbol + 图例图标（`MasteryStatus.systemImage`）；“基本掌握”第 5 态仍可选 |
+| 低 | `ReviewScheduler` 依赖注入 ✅（R1） | `PracticeViewModel.init` 已支持注入 `scheduler`/`dateProvider`/`advanceScheduler`，生产默认值不变，便于测试与算法 A/B（§10.13 / D4） |
+
+### 26.7 稳定化审计记录（R9–R16）
+
+> 功能冻结的审计轮：只修真实缺陷，不加新功能。全部细节见仓库根 `DEV_PROGRESS.md`。测试规模 76 → 101（全绿，执行 ~0.4s；3 次迭代 303 次执行零失败验证无 flake）。
+
+**修复的缺陷**
+- （R9）PDM 内部文档曾被同步根组打进 Debug/Release 产品包 → 移出 app 目录；5 条 MainActor 默认隔离下的 Swift 6 并发警告清零。
+- （R10）极速超时把空串写入 `confusionMap`，下游可出现**空白选项**/空混淆展示 → 调度器源头修复 + 三处消费端过滤脏数据。
+- （R12）设置解码单字段损坏会重置整份设置 → 逐字段 `try?` 容错。
+- （R13）`StatsService.snapshot` 时钟不可注入，日界不可测 → 增加 `now` 参数（默认不变）。
+- （R14）深色模式“继续”按钮白字白底不可读、`PrimaryActionButton` 固定白字在深色 tint 上对比不足 → 统一改 `AppTheme.page`；并以 WCAG 对比度单测固化（约定：**amber/mint 不得用作动作按钮背景**）。
+
+**新增测试防线**：内容完整性（id/tag/metadata/ji-zu 标签唯一/混淆组有效性/兜底一致，R11）、状态机竞态序列（双提交/迟到超时/重复继续，R10）、统计边界（午夜/周窗口 cutoff/空态/超时口径，R13）、主题对比度（R14）。
+
+**登记的技术债（有意接受）**：协议 async 化与 `makeReviewPlan`（接入远程内容前）、Home/Stats 等持有具体 `KanaBasicModule`（第二模块时再抽象）、`speedTimeLimit` 无上界钳制、首页 snapshot 每次 body 重算（随 `@Observable` 迁移一并处理）。~~UserDefaults 存储迁移（P10）~~ 已于 R17/R18 完成（SwiftData 后端 + 一次性迁移，见 §26.6）。
+
+**工程约定（R18 起）**：常规测试入口为 `bash Scripts/test.sh`（默认 3 次迭代防 flake，R16 结论固化）；CI workflow 见 `.github/workflows/ci.yml`（需 Xcode 26.6/iOS 26 模拟器 runner）。

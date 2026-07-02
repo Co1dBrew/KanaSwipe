@@ -55,6 +55,29 @@ enum KanaPracticeScope: String, Codable, CaseIterable, Identifiable, Hashable {
     }
 }
 
+/// 假名字符集分组（PDM §5.2 / §12.2）：清音、浊音、半浊音、拗音。
+/// 与 `KanaPracticeScope`（平/片/混合）正交，共同决定练习/统计/假名表的内容范围。
+enum KanaGroup: String, Codable, CaseIterable, Identifiable, Hashable {
+    case seion
+    case dakuon
+    case handakuon
+    case youon
+
+    var id: String { rawValue }
+
+    /// 与内容包 item 的分组 tag 对应。
+    var tag: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .seion: return "清音"
+        case .dakuon: return "浊音"
+        case .handakuon: return "半浊音"
+        case .youon: return "拗音"
+        }
+    }
+}
+
 enum PracticePreset: String, Codable, CaseIterable, Identifiable {
     case light
     case standard
@@ -101,6 +124,7 @@ enum SessionType: String, Codable, CaseIterable, Identifiable, Hashable {
     case free
     case mistake
     case speed
+    case confusion
 
     var id: String { rawValue }
 
@@ -114,6 +138,8 @@ enum SessionType: String, Codable, CaseIterable, Identifiable, Hashable {
             return "错题复习"
         case .speed:
             return "极速模式"
+        case .confusion:
+            return "易混淆专项"
         }
     }
 }
@@ -131,6 +157,10 @@ struct PracticeSettings: Codable, Hashable {
     var speakReadingEnabled: Bool = true
     /// 朗读语速倍率（相对系统默认语速），默认 0.75 倍，范围 0.5–1.25。
     var speechRate: Double = 0.75
+    /// 极速模式每题限时（秒），PDM §5.4，范围 2–5，默认 3。
+    var speedTimeLimit: Int = 3
+    /// 练习/统计的假名字符集范围（PDM §5.2）。默认仅清音，新用户不被浊音/拗音压垮（§18.5）。
+    var kanaGroups: Set<KanaGroup> = [.seion]
 
     mutating func apply(_ preset: PracticePreset) {
         dailyQuestionTarget = preset.dailyQuestionTarget
@@ -142,23 +172,30 @@ struct PracticeSettings: Codable, Hashable {
 extension PracticeSettings {
     private enum CodingKeys: String, CodingKey {
         case scope, dailyQuestionTarget, roundQuestionCount, dailyNewCount,
-             recycleMistakes, hapticsEnabled, pauseOnMistake, soundEnabled, speakReadingEnabled, speechRate
+             recycleMistakes, hapticsEnabled, pauseOnMistake, soundEnabled, speakReadingEnabled, speechRate,
+             speedTimeLimit, kanaGroups
     }
 
     // 容错解码：缺失的键回退到默认值，这样新增设置字段不会让旧存档整体重置。
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         var settings = PracticeSettings()
-        settings.scope = try container.decodeIfPresent(KanaPracticeScope.self, forKey: .scope) ?? settings.scope
-        settings.dailyQuestionTarget = try container.decodeIfPresent(Int.self, forKey: .dailyQuestionTarget) ?? settings.dailyQuestionTarget
-        settings.roundQuestionCount = try container.decodeIfPresent(Int.self, forKey: .roundQuestionCount) ?? settings.roundQuestionCount
-        settings.dailyNewCount = try container.decodeIfPresent(Int.self, forKey: .dailyNewCount) ?? settings.dailyNewCount
-        settings.recycleMistakes = try container.decodeIfPresent(Bool.self, forKey: .recycleMistakes) ?? settings.recycleMistakes
-        settings.hapticsEnabled = try container.decodeIfPresent(Bool.self, forKey: .hapticsEnabled) ?? settings.hapticsEnabled
-        settings.pauseOnMistake = try container.decodeIfPresent(Bool.self, forKey: .pauseOnMistake) ?? settings.pauseOnMistake
-        settings.soundEnabled = try container.decodeIfPresent(Bool.self, forKey: .soundEnabled) ?? settings.soundEnabled
-        settings.speakReadingEnabled = try container.decodeIfPresent(Bool.self, forKey: .speakReadingEnabled) ?? settings.speakReadingEnabled
-        settings.speechRate = try container.decodeIfPresent(Double.self, forKey: .speechRate) ?? settings.speechRate
+        // 逐字段 try?：单个字段损坏（类型不符、App 降级后遇到未来枚举值）只回退该字段，
+        // 不再让整份设置解码失败而被上层整体重置。
+        settings.scope = (try? container.decodeIfPresent(KanaPracticeScope.self, forKey: .scope)) ?? settings.scope
+        settings.dailyQuestionTarget = (try? container.decodeIfPresent(Int.self, forKey: .dailyQuestionTarget)) ?? settings.dailyQuestionTarget
+        settings.roundQuestionCount = (try? container.decodeIfPresent(Int.self, forKey: .roundQuestionCount)) ?? settings.roundQuestionCount
+        settings.dailyNewCount = (try? container.decodeIfPresent(Int.self, forKey: .dailyNewCount)) ?? settings.dailyNewCount
+        settings.recycleMistakes = (try? container.decodeIfPresent(Bool.self, forKey: .recycleMistakes)) ?? settings.recycleMistakes
+        settings.hapticsEnabled = (try? container.decodeIfPresent(Bool.self, forKey: .hapticsEnabled)) ?? settings.hapticsEnabled
+        settings.pauseOnMistake = (try? container.decodeIfPresent(Bool.self, forKey: .pauseOnMistake)) ?? settings.pauseOnMistake
+        settings.soundEnabled = (try? container.decodeIfPresent(Bool.self, forKey: .soundEnabled)) ?? settings.soundEnabled
+        settings.speakReadingEnabled = (try? container.decodeIfPresent(Bool.self, forKey: .speakReadingEnabled)) ?? settings.speakReadingEnabled
+        settings.speechRate = (try? container.decodeIfPresent(Double.self, forKey: .speechRate)) ?? settings.speechRate
+        settings.speedTimeLimit = (try? container.decodeIfPresent(Int.self, forKey: .speedTimeLimit)) ?? settings.speedTimeLimit
+        let groups = (try? container.decodeIfPresent(Set<KanaGroup>.self, forKey: .kanaGroups)) ?? settings.kanaGroups
+        // 至少保留一个分组，避免旧存档或异常数据导致“无题可练”。
+        settings.kanaGroups = groups.isEmpty ? [.seion] : groups
         self = settings
     }
 }
@@ -255,6 +292,20 @@ enum MasteryStatus: String, Codable, Hashable {
             return "已掌握"
         }
     }
+
+    /// 非颜色状态提示（PDM §13.4 验收）：色弱用户也能通过图形区分掌握状态。
+    var systemImage: String {
+        switch self {
+        case .new:
+            return "circle.dashed"
+        case .learning:
+            return "circle.lefthalf.filled"
+        case .fragile:
+            return "exclamationmark.triangle.fill"
+        case .mastered:
+            return "checkmark.seal.fill"
+        }
+    }
 }
 
 struct PracticeAttempt: Identifiable, Codable, Hashable {
@@ -329,6 +380,11 @@ struct SessionSummary: Identifiable, Hashable {
 
     var mistakes: [PracticeAttempt] {
         attempts.filter { !$0.isCorrect }
+    }
+
+    /// 极速模式超时题：判错且没有滑动方向（PDM §5.4 结果页展示超时题）。
+    var timeoutCount: Int {
+        attempts.filter { $0.selectedDirection == nil && !$0.isCorrect }.count
     }
 }
 

@@ -10,8 +10,11 @@ import SwiftUI
 struct ContentView: View {
     @StateObject private var store = LocalLearningStore()
     @State private var path: [AppRoute] = []
+    @AppStorage(AppStorageKeys.hasCompletedOnboarding) private var hasCompletedOnboarding = false
+    @State private var showOnboarding = false
 
     private let kanaModule = KanaBasicModule()
+    private let moduleRegistry = ModuleRegistry()
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -42,6 +45,26 @@ struct ContentView: View {
             }
         }
         .environmentObject(store)
+        .fullScreenCover(isPresented: $showOnboarding) {
+            OnboardingView(store: store) {
+                hasCompletedOnboarding = true
+                showOnboarding = false
+            }
+        }
+        .task {
+            // 老用户（已有学习数据）不再显示引导，避免打扰既有用户（PDM §6.2）。
+            if hasCompletedOnboarding {
+                showOnboarding = false
+            } else if store.hasLearningData {
+                hasCompletedOnboarding = true
+            } else {
+                showOnboarding = true
+            }
+        }
+        .onChange(of: hasCompletedOnboarding) { _, completed in
+            // 设置里“重置新手引导”会把它置为 false，这里实时重新弹出。
+            if !completed { showOnboarding = true }
+        }
     }
 
     @ViewBuilder
@@ -59,8 +82,12 @@ struct ContentView: View {
             SettingsView()
         case .home:
             HomeView(module: kanaModule)
+        case .moduleCenter:
+            ModuleCenterView(registry: moduleRegistry)
+        case .stats:
+            StatsView(module: kanaModule)
         // 预留路由（PDM §10.11），对应页面尚未开放，明确提示而不是静默跳回首页。
-        case .moduleCenter, .moduleDetail, .sessionSummary, .stats:
+        case .moduleDetail, .sessionSummary:
             comingSoon
         }
     }

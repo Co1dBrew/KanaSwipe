@@ -14,7 +14,9 @@ struct PrimaryActionButton: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.82)
         }
-        .foregroundStyle(.white)
+        // page 在浅色模式≈白、深色模式≈黑：深色模式的 tint 都是提亮变体（如 amber），
+        // 固定白字对比度不足，page 与两种模式的 tint 都保持可读。
+        .foregroundStyle(AppTheme.page)
         .frame(maxWidth: .infinity)
         .frame(height: 54)
         .background(tint, in: RoundedRectangle(cornerRadius: 8))

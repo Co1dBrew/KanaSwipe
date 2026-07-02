@@ -5,8 +5,11 @@ import AVFoundation
 final class SpeechManager {
     static let shared = SpeechManager()
 
-    private let synthesizer = AVSpeechSynthesizer()
-    private let japaneseVoice = AVSpeechSynthesisVoice(language: "ja-JP")
+    // 惰性创建：AVSpeechSynthesizer / 语音资源在模拟器上首次构造很慢，
+    // 惰性化后，当“朗读读音”关闭时（speak 提前返回）根本不会构造它们，
+    // 也避免 App 启动或访问单例时就付出这笔开销。
+    private lazy var synthesizer = AVSpeechSynthesizer()
+    private lazy var japaneseVoice = AVSpeechSynthesisVoice(language: "ja-JP")
     private var didConfigureSession = false
 
     private init() {}
