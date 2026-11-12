@@ -33,11 +33,16 @@ fi
 
 run_tests() {
   echo "==> Testing on ${1} (iterations: ${TEST_ITERATIONS})"
+  # xcodebuild 不接受 -test-iterations 1，单次运行时不传该参数。
+  local iteration_args=()
+  if [ "${TEST_ITERATIONS}" -gt 1 ]; then
+    iteration_args=(-test-iterations "${TEST_ITERATIONS}")
+  fi
   xcodebuild test \
     -project Remember-Japanese.xcodeproj \
     -scheme Remember-Japanese \
     -destination "platform=iOS Simulator,name=${1}" \
-    -test-iterations "${TEST_ITERATIONS}"
+    ${iteration_args[@]+"${iteration_args[@]}"}
 }
 
 run_tests "${SIMULATOR_NAME}"
