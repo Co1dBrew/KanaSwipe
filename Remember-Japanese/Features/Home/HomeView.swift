@@ -32,6 +32,8 @@ struct HomeView: View {
         }
         .background(AppTheme.page.ignoresSafeArea())
         .navigationTitle("KanaSwipe")
+        // 页面内容已有自己的大标题，导航栏用 inline，避免两个大标题叠在一起。
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 NavigationLink(value: AppRoute.stats(moduleId: module.id)) {

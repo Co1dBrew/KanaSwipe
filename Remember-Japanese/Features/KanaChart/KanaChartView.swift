@@ -4,6 +4,10 @@ struct KanaChartView: View {
     @EnvironmentObject private var store: LocalLearningStore
     @State private var selectedScope: KanaPracticeScope = .hiragana
     @State private var selectedItem: LearningItem?
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    /// regular 宽度（折叠屏内屏 / iPad）下格子更大，字号随之放大。
+    private var isWide: Bool { horizontalSizeClass == .regular }
 
     let module: KanaBasicModule
 
@@ -26,6 +30,8 @@ struct KanaChartView: View {
         }
         .background(AppTheme.page.ignoresSafeArea())
         .navigationTitle("假名表")
+        // 页面内容已有自己的大标题，导航栏用 inline，避免两个大标题叠在一起。
+        .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $selectedItem) { item in
             KanaDetailView(item: item, progress: store.progress(for: item))
                 .presentationDetents([.medium])
@@ -59,18 +65,21 @@ struct KanaChartView: View {
                 Button {
                     selectedItem = item
                 } label: {
-                    VStack(spacing: 5) {
-                        Text(item.displayText)
-                            .font(.system(size: 30, weight: .bold))
-                            .foregroundStyle(AppTheme.ink)
-                        Text(item.primaryAnswer)
-                            .font(.caption2.weight(.semibold))
-                            .foregroundStyle(AppTheme.secondaryInk)
-                    }
-                    .frame(maxWidth: .infinity)
-                    // 方形格子：宽屏上不再是扁长条（原固定 76pt 行高）。
-                    .aspectRatio(1, contentMode: .fit)
-                    .background(statusColor(progress.status).opacity(0.14), in: RoundedRectangle(cornerRadius: 8))
+                    // 方形格子：用形状撑满列宽并保持 1:1（宽屏上不再是扁长条），内容叠在上面。
+                    // 注意不能直接对内容用 aspectRatio：网格不给定高度时它会按内容理想尺寸收缩，填不满列宽。
+                    RoundedRectangle(cornerRadius: 8)
+                        .fill(statusColor(progress.status).opacity(0.14))
+                        .aspectRatio(1, contentMode: .fit)
+                        .overlay {
+                            VStack(spacing: 5) {
+                                Text(item.displayText)
+                                    .font(.system(size: isWide ? 44 : 30, weight: .bold))
+                                    .foregroundStyle(AppTheme.ink)
+                                Text(item.primaryAnswer)
+                                    .font((isWide ? Font.footnote : Font.caption2).weight(.semibold))
+                                    .foregroundStyle(AppTheme.secondaryInk)
+                            }
+                        }
                     .overlay(alignment: .topLeading) {
                         // 非颜色状态提示（PDM §13.4）：图标区分状态，色弱也可辨。
                         Image(systemName: progress.status.systemImage)

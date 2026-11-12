@@ -52,6 +52,8 @@ struct MistakeBookView: View {
         }
         .background(AppTheme.page.ignoresSafeArea())
         .navigationTitle("错题本")
+        // 页面内容已有自己的大标题，导航栏用 inline，避免两个大标题叠在一起。
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     private var header: some View {

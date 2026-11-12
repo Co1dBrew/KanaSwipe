@@ -402,7 +402,12 @@ xcodebuild test -project Remember-Japanese.xcodeproj -scheme Remember-Japanese \
 - ✅ 布局与时钟纯逻辑在 macOS 上用 `swiftc` 单独编译运行，结果与测试断言一致。
 - ✅ 安装 iOS 27.2 模拟器运行时后补跑 `bash Scripts/test.sh`：iPhone 17 与 iPhone Duo 各 127 个用例 × 3 次迭代，0 失败。
 - ✅ iPhone Duo 模拟器（外屏，实测 466×678pt，与推算一致）目测：新手引导、首页、练习页竖屏、练习页横屏（左右分栏）均不溢出；练习页 Tab 栏已隐藏。外屏上系统把 Tab 栏和工具栏按钮放在右侧竖栏里，内容区比整屏窄约 100pt。
-- ⚠️ 未目测：Duo 内屏（未找到在模拟器里展开的方式）、iPad、iPhone 17；统计 / 假名表 / 错题本 / 总结页；滑动飞出动画与极速倒计时暂停的实际观感。
+- ⚠️ 未目测：Duo 内屏（未找到在模拟器里展开的方式）、iPhone 17、iPad 横屏；统计 / 错题本 / 设置页；滑动飞出动画与极速倒计时暂停的实际观感。
+- ✅ iPad Air 11-inch 模拟器（竖屏）目测：新手引导、首页（可读宽度居中、指标 4 列）、练习页（卡片 380pt、选项放大、下滑作答正常）、练习结果页、假名表。Tab 栏在 iPad 上显示为顶部栏。
+- 🔧 iPad 目测发现并修复两处：
+  - 假名表格子没撑满列宽：直接对内容用 `.aspectRatio(1, .fit)` 时，网格不给定高度，格子按内容理想尺寸收缩（约 55pt）。改为用方形 `RoundedRectangle` 撑满列宽、内容 overlay；regular 宽度下假名字号 30 → 44pt。
+  - 导航改造后各 Tab 根页面出现两个大标题（导航栏大标题 + 页面自带标题）：首页 / 假名表 / 错题本的导航栏标题改为 inline。
+- ⚠️ iPad 遗留观察（未改）：练习页隐藏了 Tab 栏，但左上角仍有系统的侧边栏开关按钮，练习中可以从侧边栏切走。
 - 顺带修复：`Scripts/test.sh` 在 `TEST_ITERATIONS=1` 时失败（xcodebuild 不接受 `-test-iterations 1`）。
 
 **待真机 / 模拟器确认**
@@ -424,4 +429,5 @@ xcodebuild test -project Remember-Japanese.xcodeproj -scheme Remember-Japanese \
 - 【低】Home/Stats/KanaChart/MistakeBook 泛化为 `any LearningModule`（第二模块接入时一并做）。
 - 【低】UserDefaults 旧学习数据备份的清理策略（SwiftData 稳定运行 1–2 个版本后删除 `kanaSwipe.learningData.v1` 键）。
 - 【工程】CI workflow 在实际 runner 上验证（R21 起需 Xcode 27.1+ 及 iOS 模拟器镜像；不满足时用 self-hosted）。
-- 【工程】R21 剩余目测：Duo 内屏、iPad、其余内容页。
+- 【工程】R21 剩余目测：Duo 内屏、iPhone 17、iPad 横屏、统计 / 错题本 / 设置页。
+- 【低】iPad 练习页仍显示侧边栏开关（sidebarAdaptable），练习中可切走；考虑练习改为全屏呈现。
