@@ -400,7 +400,10 @@ xcodebuild test -project Remember-Japanese.xcodeproj -scheme Remember-Japanese \
 **验证（如实记录）**
 - ✅ `xcodebuild build-for-testing`（Xcode 27.2，generic iOS Simulator）通过，0 警告。
 - ✅ 布局与时钟纯逻辑在 macOS 上用 `swiftc` 单独编译运行，结果与测试断言一致。
-- ⚠️ **未运行 `xcodebuild test`，也未做任何界面目测**：本机 Xcode 27.2 没有安装任何 iOS 模拟器运行时。安装后需跑 `bash Scripts/test.sh` 并在 iPhone 17（竖 / 横）、iPad、Duo 模拟器上人工过一遍。
+- ✅ 安装 iOS 27.2 模拟器运行时后补跑 `bash Scripts/test.sh`：iPhone 17 与 iPhone Duo 各 127 个用例 × 3 次迭代，0 失败。
+- ✅ iPhone Duo 模拟器（外屏，实测 466×678pt，与推算一致）目测：新手引导、首页、练习页竖屏、练习页横屏（左右分栏）均不溢出；练习页 Tab 栏已隐藏。外屏上系统把 Tab 栏和工具栏按钮放在右侧竖栏里，内容区比整屏窄约 100pt。
+- ⚠️ 未目测：Duo 内屏（未找到在模拟器里展开的方式）、iPad、iPhone 17；统计 / 假名表 / 错题本 / 总结页；滑动飞出动画与极速倒计时暂停的实际观感。
+- 顺带修复：`Scripts/test.sh` 在 `TEST_ITERATIONS=1` 时失败（xcodebuild 不接受 `-test-iterations 1`）。
 
 **待真机 / 模拟器确认**
 - 导航改造后：各 Tab 标题 / 工具栏、练习页隐藏 Tab 栏、iPad 上 sidebarAdaptable 的观感。
@@ -421,4 +424,4 @@ xcodebuild test -project Remember-Japanese.xcodeproj -scheme Remember-Japanese \
 - 【低】Home/Stats/KanaChart/MistakeBook 泛化为 `any LearningModule`（第二模块接入时一并做）。
 - 【低】UserDefaults 旧学习数据备份的清理策略（SwiftData 稳定运行 1–2 个版本后删除 `kanaSwipe.learningData.v1` 键）。
 - 【工程】CI workflow 在实际 runner 上验证（R21 起需 Xcode 27.1+ 及 iOS 模拟器镜像；不满足时用 self-hosted）。
-- 【工程】本机安装 iOS 模拟器运行时后补跑 R21 全量测试与多尺寸目测。
+- 【工程】R21 剩余目测：Duo 内屏、iPad、其余内容页。
