@@ -2,6 +2,7 @@ import SwiftUI
 
 struct HomeView: View {
     @EnvironmentObject private var store: LocalLearningStore
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     let module: KanaBasicModule
 
@@ -27,6 +28,7 @@ struct HomeView: View {
                 topMistakes
             }
             .padding(18)
+            .readableContentWidth()
         }
         .background(AppTheme.page.ignoresSafeArea())
         .navigationTitle("KanaSwipe")
@@ -104,7 +106,20 @@ struct HomeView: View {
     }
 
     private var actions: some View {
-        HStack(spacing: 12) {
+        // 辅助功能大字号下一行放不下三个按钮，改为纵向排列；
+        // 常规字号的窄屏靠 minimumScaleFactor 收缩，保持一行。
+        Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(spacing: 10) { actionLinks }
+            } else {
+                HStack(spacing: 12) { actionLinks }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var actionLinks: some View {
+        Group {
             NavigationLink(value: AppRoute.practice(moduleId: module.id, sessionType: .mistake)) {
                 quickAction(title: "错题复习", systemImage: "arrow.counterclockwise", tint: AppTheme.coral)
             }
@@ -133,8 +148,9 @@ struct HomeView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.78)
         }
+        .padding(.horizontal, 6)
         .frame(maxWidth: .infinity)
-        .frame(height: 48)
+        .frame(minHeight: 48)
         .background(AppTheme.panel, in: RoundedRectangle(cornerRadius: 8))
         .overlay(
             RoundedRectangle(cornerRadius: 8)
@@ -143,7 +159,7 @@ struct HomeView: View {
     }
 
     private var metricGrid: some View {
-        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: AppLayout.metricTileMinWidth), spacing: 12)], spacing: 12) {
             MetricTile(
                 title: "今日正确率",
                 value: stats.todayCorrectRate.percentText,

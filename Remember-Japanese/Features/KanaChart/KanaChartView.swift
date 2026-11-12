@@ -22,6 +22,7 @@ struct KanaChartView: View {
                 legend
             }
             .padding(18)
+            .readableContentWidth()
         }
         .background(AppTheme.page.ignoresSafeArea())
         .navigationTitle("假名表")
@@ -67,7 +68,8 @@ struct KanaChartView: View {
                             .foregroundStyle(AppTheme.secondaryInk)
                     }
                     .frame(maxWidth: .infinity)
-                    .frame(height: 76)
+                    // 方形格子：宽屏上不再是扁长条（原固定 76pt 行高）。
+                    .aspectRatio(1, contentMode: .fit)
                     .background(statusColor(progress.status).opacity(0.14), in: RoundedRectangle(cornerRadius: 8))
                     .overlay(alignment: .topLeading) {
                         // 非颜色状态提示（PDM §13.4）：图标区分状态，色弱也可辨。

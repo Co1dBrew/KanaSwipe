@@ -17,6 +17,7 @@ struct SessionSummaryView: View {
                 actions
             }
             .padding(18)
+            .readableContentWidth()
         }
         .background(AppTheme.page.ignoresSafeArea())
         .navigationTitle("练习结果")
@@ -35,7 +36,7 @@ struct SessionSummaryView: View {
     }
 
     private var metrics: some View {
-        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: AppLayout.metricTileMinWidth), spacing: 12)], spacing: 12) {
             MetricTile(
                 title: "正确率",
                 value: summary.correctRate.percentText,

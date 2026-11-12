@@ -18,6 +18,7 @@ struct ModuleCenterView: View {
                 }
             }
             .padding(18)
+            .readableContentWidth()
         }
         .background(AppTheme.page.ignoresSafeArea())
         .navigationTitle("模块中心")

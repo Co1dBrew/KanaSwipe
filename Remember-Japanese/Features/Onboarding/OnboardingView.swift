@@ -17,19 +17,29 @@ struct OnboardingView: View {
         VStack(spacing: 24) {
             progressDots
 
-            Group {
-                switch step {
-                case 0: welcomeStep
-                case 1: presetStep
-                default: scopeStep
-                }
+            // 矮屏（折叠屏外屏、横屏）或大字号下内容放不下时改为可滚动，避免溢出。
+            ViewThatFits(in: .vertical) {
+                stepContent
+                ScrollView { stepContent }
+                    .scrollBounceBehavior(.basedOnSize)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
 
             primaryButton
         }
+        .frame(maxWidth: 560)
+        .frame(maxWidth: .infinity)
         .padding(24)
         .background(AppTheme.page.ignoresSafeArea())
+    }
+
+    @ViewBuilder
+    private var stepContent: some View {
+        switch step {
+        case 0: welcomeStep
+        case 1: presetStep
+        default: scopeStep
+        }
     }
 
     private var progressDots: some View {

@@ -39,6 +39,7 @@ struct StatsView: View {
                 confusionList
             }
             .padding(18)
+            .readableContentWidth()
         }
         .background(AppTheme.page.ignoresSafeArea())
         .navigationTitle("学习统计")

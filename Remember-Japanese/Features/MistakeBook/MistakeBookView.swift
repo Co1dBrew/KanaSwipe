@@ -48,6 +48,7 @@ struct MistakeBookView: View {
                 }
             }
             .padding(18)
+            .readableContentWidth()
         }
         .background(AppTheme.page.ignoresSafeArea())
         .navigationTitle("错题本")
