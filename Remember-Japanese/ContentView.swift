@@ -9,7 +9,6 @@ import SwiftUI
 
 struct ContentView: View {
     @StateObject private var store = LocalLearningStore()
-    @State private var path: [AppRoute] = []
     @AppStorage(AppStorageKeys.hasCompletedOnboarding) private var hasCompletedOnboarding = false
     @State private var showOnboarding = false
 
@@ -17,33 +16,27 @@ struct ContentView: View {
     private let moduleRegistry = ModuleRegistry()
 
     var body: some View {
-        NavigationStack(path: $path) {
-            TabView {
-                HomeView(module: kanaModule)
-                    .tabItem {
-                        Label("首页", systemImage: "house.fill")
-                    }
-
-                KanaChartView(module: kanaModule)
-                    .tabItem {
-                        Label("假名表", systemImage: "square.grid.3x3.fill")
-                    }
-
-                MistakeBookView(module: kanaModule)
-                    .tabItem {
-                        Label("错题", systemImage: "exclamationmark.circle.fill")
-                    }
-
-                SettingsView()
-                    .tabItem {
-                        Label("设置", systemImage: "gearshape.fill")
-                    }
+        // 每个 Tab 自带 NavigationStack：标题与工具栏归属各自的栈；
+        // regular 宽度（折叠屏内屏 / iPad）下 Tab 栏自适应为顶部栏 / 侧边栏。
+        TabView {
+            Tab("首页", systemImage: "house.fill") {
+                tabStack { HomeView(module: kanaModule) }
             }
-            .tint(AppTheme.ink)
-            .navigationDestination(for: AppRoute.self) { route in
-                destination(for: route)
+
+            Tab("假名表", systemImage: "square.grid.3x3.fill") {
+                tabStack { KanaChartView(module: kanaModule) }
+            }
+
+            Tab("错题", systemImage: "exclamationmark.circle.fill") {
+                tabStack { MistakeBookView(module: kanaModule) }
+            }
+
+            Tab("设置", systemImage: "gearshape.fill") {
+                tabStack { SettingsView() }
             }
         }
+        .tabViewStyle(.sidebarAdaptable)
+        .tint(AppTheme.ink)
         .environmentObject(store)
         .fullScreenCover(isPresented: $showOnboarding) {
             OnboardingView(store: store) {
@@ -67,12 +60,23 @@ struct ContentView: View {
         }
     }
 
+    private func tabStack<Root: View>(@ViewBuilder root: () -> Root) -> some View {
+        NavigationStack {
+            root()
+                .navigationDestination(for: AppRoute.self) { route in
+                    destination(for: route)
+                }
+        }
+    }
+
     @ViewBuilder
     private func destination(for route: AppRoute) -> some View {
         switch route {
         case .practice(let moduleId, let sessionType):
             if moduleId == kanaModule.id {
                 PracticeView(module: kanaModule, store: store, sessionType: sessionType)
+                    // 练习是沉浸式流程：隐藏 Tab 栏，避免误触切走。
+                    .toolbarVisibility(.hidden, for: .tabBar)
             } else {
                 comingSoon
             }
