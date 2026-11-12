@@ -2024,4 +2024,4 @@ KanaSwipe 的核心不是做一个复杂的日语课程，而是先把“五十�
 
 **登记的技术债（有意接受）**：协议 async 化与 `makeReviewPlan`（接入远程内容前）、Home/Stats 等持有具体 `KanaBasicModule`（第二模块时再抽象）、`speedTimeLimit` 无上界钳制、首页 snapshot 每次 body 重算（随 `@Observable` 迁移一并处理）。~~UserDefaults 存储迁移（P10）~~ 已于 R17/R18 完成（SwiftData 后端 + 一次性迁移，见 §26.6）。
 
-**工程约定（R18 起）**：常规测试入口为 `bash Scripts/test.sh`（默认 3 次迭代防 flake，R16 结论固化）；CI workflow 见 `.github/workflows/ci.yml`（需 Xcode 26.6/iOS 26 模拟器 runner）。
+**工程约定（R18 起）**：常规测试入口为 `bash Scripts/test.sh`（默认 3 次迭代防 flake，R16 结论固化）；CI workflow 见 `.github/workflows/ci.yml`（R21 起需 Xcode 27.1+ / iOS 27.1 SDK，以支持 iPhone Duo 内屏；`Scripts/test.sh` 自动选择可用模拟器）。

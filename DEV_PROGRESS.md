@@ -377,6 +377,39 @@ xcodebuild test -project Remember-Japanese.xcodeproj -scheme Remember-Japanese \
 
 ---
 
+## Round 21 — 折叠屏（iPhone Duo）/ 横屏 / 宽屏适配
+
+**为什么**：外部适配评审指出练习页在 Duo 外屏（矮）会纵向溢出、内屏（宽）会显得很小；iPhone 横屏今天就有同样问题。Duo 点数为按像素 ÷3 的推算值（外屏约 466×678，内屏约 626×890 或 669×951），以模拟器为准。
+
+**改动（按提交）**
+1. 练习页（评审 2/3/4/5/10）
+   - `Features/Practice/SwipeLayout.swift`（新增）：`SwipeLayout.make(size:)` 纯函数，宽高双约束、不设会溢出的硬下限；卡片上限 250 → 380pt，侧边选项 78 → 110pt，上下选项高度 44–76pt 随高度伸缩；`exitOffset(for:container:)` 按容器尺寸计算飞出距离（原写死 320/420pt）。
+   - `SpeedCountdownClock`（同文件）：极速倒计时可暂停；`PracticeView` 读取 `scenePhase`，非 active（退后台 / 切屏）时停表并定格进度条，回来从剩余时间继续。
+   - `PracticeView`：compact 高度（iPhone 横屏）改为左右分栏（信息栏在左、滑动区在右）；选项字号随放大倍数升级。
+2. 内容页（评审 7/8/9）
+   - `SharedUI/Components/ReadableWidth.swift`（新增）：`readableContentWidth()`（640pt 上限并居中），用于首页 / 统计 / 假名表 / 错题本 / 总结 / 模块中心。
+   - 首页、总结页指标网格改 `GridItem(.adaptive(minimum: 130))`（手机 2 列、宽屏 4 列）；统计页保持 3 列（每组恰 3 项，有可读宽度上限即可）。
+   - 首页快捷按钮：辅助功能大字号下改纵向排列（未用 `ViewThatFits`：它按理想宽度判断，会让 SE 这类窄屏在常规字号下也换行）。
+   - 假名表格子改 `.aspectRatio(1, contentMode: .fit)`。
+   - 新手引导：`ViewThatFits(in: .vertical)` 放不下时退化为 `ScrollView`，并限制最大宽度 560pt。
+3. 导航（评审 6）：`ContentView` 改为每个 Tab 自带 `NavigationStack` + `.tabViewStyle(.sidebarAdaptable)`；练习页隐藏 Tab 栏保持沉浸。
+4. 工具链（评审 1）：`Scripts/test.sh` 不再写死 iPhone 17（自动选可用 iPhone 模拟器，装有 Duo 模拟器时额外再跑一遍）；CI 改选 Xcode 27.2 / 27.1。deployment target 仍为 26.5。
+
+**测试**：新增 `SwipeLayoutTests`（SE / iPhone 17 / 横屏 / Duo 外屏 / 内屏 / iPad / 极端尺寸不溢出、大屏放大、上限、飞出距离）与 `SpeedCountdownClockTests`（暂停不扣时、不为负、换题重置），共 9 个用例。
+
+**验证（如实记录）**
+- ✅ `xcodebuild build-for-testing`（Xcode 27.2，generic iOS Simulator）通过，0 警告。
+- ✅ 布局与时钟纯逻辑在 macOS 上用 `swiftc` 单独编译运行，结果与测试断言一致。
+- ⚠️ **未运行 `xcodebuild test`，也未做任何界面目测**：本机 Xcode 27.2 没有安装任何 iOS 模拟器运行时。安装后需跑 `bash Scripts/test.sh` 并在 iPhone 17（竖 / 横）、iPad、Duo 模拟器上人工过一遍。
+
+**待真机 / 模拟器确认**
+- 导航改造后：各 Tab 标题 / 工具栏、练习页隐藏 Tab 栏、iPad 上 sidebarAdaptable 的观感。
+- 假名详情 `.presentationDetents([.medium])` 在 regular 宽度下是否变成居中表单。
+- Duo 展开后是否需要倒置竖屏方向、折痕是否有需避让的安全区（等 Apple 适配指南）。
+- 未做：内屏上平 / 片假名并排显示（评审 8 的可选项）。
+
+---
+
 ## 待办（后续轮次，按优先级）
 
 > P1–P10 十项优先级任务已全部完成（P9 见 R8/R14，P10 见 R17/R18）。以下为登记在案的后续方向：
@@ -387,4 +420,5 @@ xcodebuild test -project Remember-Japanese.xcodeproj -scheme Remember-Japanese \
 - 【低】学习翻卡模式（§5.5）、第二模块（听音辨假名等，需先过 Feature Flag 灰度）。
 - 【低】Home/Stats/KanaChart/MistakeBook 泛化为 `any LearningModule`（第二模块接入时一并做）。
 - 【低】UserDefaults 旧学习数据备份的清理策略（SwiftData 稳定运行 1–2 个版本后删除 `kanaSwipe.learningData.v1` 键）。
-- 【工程】CI workflow 在实际 runner 上验证（需 Xcode 26.6/iOS 26 模拟器镜像；不满足时用 self-hosted）。
+- 【工程】CI workflow 在实际 runner 上验证（R21 起需 Xcode 27.1+ 及 iOS 模拟器镜像；不满足时用 self-hosted）。
+- 【工程】本机安装 iOS 模拟器运行时后补跑 R21 全量测试与多尺寸目测。

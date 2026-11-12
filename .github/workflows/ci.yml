@@ -1,6 +1,7 @@
 # KanaSwipe CI：全量单测 ×3 次迭代（R16 确定性审计结论固化为常规跑法）。
-# 注意：项目 deployment target 为 iOS 26.5，需要带 Xcode 26.6+/iOS 26 模拟器的 runner
-# （GitHub 托管镜像若尚未提供，请改用 self-hosted runner 或调整 XCODE_APP）。
+# 注意：折叠屏适配（R21）要求用 iOS 27.1+ SDK 构建（Xcode 27.1+），应用才能铺满 iPhone Duo 内屏；
+# deployment target 仍为 iOS 26.5。GitHub 托管镜像若尚未提供对应 Xcode，
+# 请改用 self-hosted runner 或调整 XCODE_CANDIDATES。
 name: CI
 
 on:
@@ -13,17 +14,21 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 45
     env:
-      XCODE_APP: /Applications/Xcode_26.6.app
-      SIMULATOR_NAME: iPhone 17
+      # 按顺序选用第一个存在的 Xcode（均 ≥ 27.1）。
+      XCODE_CANDIDATES: /Applications/Xcode_27.2.app /Applications/Xcode_27.1.app
     steps:
       - uses: actions/checkout@v4
 
       - name: Select Xcode
         run: |
-          if [ -d "$XCODE_APP" ]; then
-            sudo xcode-select -s "$XCODE_APP"
-          fi
+          for app in $XCODE_CANDIDATES; do
+            if [ -d "$app" ]; then
+              sudo xcode-select -s "$app"
+              break
+            fi
+          done
           xcodebuild -version
+          xcrun simctl list devices available | grep -i iphone || true
 
       - name: Run tests (3 iterations)
         run: bash Scripts/test.sh
