@@ -3,11 +3,17 @@ import SwiftUI
 struct PracticeView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @StateObject private var viewModel: PracticeViewModel
     @State private var cardOffset: CGSize = .zero
     @State private var showingSettings = false
     /// 极速模式倒计时进度条（1 → 0），仅用于视觉提示；真正的超时判定由 .task 触发。
     @State private var speedBar: Double = 1
+    /// 极速倒计时时钟：非 active（退后台 / 折叠屏切屏）时暂停，回来后从剩余时间继续。
+    @State private var speedClock = SpeedCountdownClock()
+    /// 练习页容器尺寸，用于计算卡片飞出距离。
+    @State private var containerSize: CGSize = .zero
 
     init(module: any LearningModule, store: LocalLearningStore, sessionType: SessionType) {
         _viewModel = StateObject(
@@ -63,49 +69,87 @@ struct PracticeView: View {
         }
         // 极速模式：每道题重新计时，限时到点自动判错并进入下一题（PDM §5.4）。
         .task(id: speedTaskKey) {
-            guard viewModel.isSpeedMode, viewModel.currentQuestion != nil else { return }
+            guard viewModel.isSpeedMode, let question = viewModel.currentQuestion else { return }
 
-            speedBar = 1
-            if !reduceMotion {
-                withAnimation(.linear(duration: Double(viewModel.speedTimeLimit))) { speedBar = 0 }
+            let limit = Double(viewModel.speedTimeLimit)
+            speedClock.sync(questionID: question.id, limit: limit, now: Date())
+            let remaining = speedClock.remaining
+
+            // 先把进度条无动画地定格在剩余比例（暂停时保持静止）。
+            var freeze = Transaction()
+            freeze.disablesAnimations = true
+            withTransaction(freeze) {
+                speedBar = limit > 0 ? remaining / limit : 0
             }
 
-            guard !viewModel.isLocked else { return }
-            try? await Task.sleep(for: .seconds(Double(viewModel.speedTimeLimit)))
+            // 非 active 时不走表：切屏 / 退后台不会被判超时。
+            guard scenePhase == .active, !viewModel.isLocked else { return }
+
+            speedClock.resume(now: Date())
+            if !reduceMotion {
+                withAnimation(.linear(duration: remaining)) { speedBar = 0 }
+            }
+
+            try? await Task.sleep(for: .seconds(remaining))
             guard !Task.isCancelled, !viewModel.isLocked else { return }
             viewModel.submitTimeout()
         }
     }
 
-    /// 题目 id 变化或会话结束都会让计时任务重启/停止。
+    /// 题目 id 变化、会话结束或前后台切换都会让计时任务重启/停止。
     private var speedTaskKey: String {
-        viewModel.currentQuestion?.id ?? "summary"
+        "\(viewModel.currentQuestion?.id ?? "summary")|\(scenePhase == .active)"
     }
 
     private var practiceBody: some View {
         ZStack {
             feedbackBackground
 
-            VStack(spacing: 18) {
-                progressHeader
+            if verticalSizeClass == .compact {
+                // 矮屏（iPhone 横屏等）：信息栏放左侧，把全部高度留给滑动区。
+                HStack(spacing: 18) {
+                    VStack(spacing: 12) {
+                        progressHeader
+                        Spacer(minLength: 0)
+                        feedbackFooter
+                    }
+                    .frame(maxWidth: 260)
 
-                if let question = viewModel.currentQuestion {
-                    swipeQuestion(question)
-                } else {
-                    Spacer(minLength: 8)
-                    EmptyStateView(
-                        systemImage: "rectangle.stack.badge.questionmark",
-                        title: "暂无题目",
-                        message: "请回到设置检查练习范围。"
-                    )
-                    Spacer(minLength: 8)
+                    questionArea
                 }
-
-                feedbackFooter
+                .padding(18)
+            } else {
+                VStack(spacing: 18) {
+                    progressHeader
+                    questionArea
+                    feedbackFooter
+                }
+                .padding(18)
             }
-            .padding(18)
         }
         .background(AppTheme.page.ignoresSafeArea())
+        .onGeometryChange(for: CGSize.self) { proxy in
+            proxy.size
+        } action: { newSize in
+            containerSize = newSize
+        }
+    }
+
+    @ViewBuilder
+    private var questionArea: some View {
+        if let question = viewModel.currentQuestion {
+            swipeQuestion(question)
+        } else {
+            VStack {
+                Spacer(minLength: 8)
+                EmptyStateView(
+                    systemImage: "rectangle.stack.badge.questionmark",
+                    title: "暂无题目",
+                    message: "请回到设置检查练习范围。"
+                )
+                Spacer(minLength: 8)
+            }
+        }
     }
 
     private var progressHeader: some View {
@@ -153,40 +197,25 @@ struct PracticeView: View {
 
     private func swipeQuestion(_ question: PracticeQuestion) -> some View {
         GeometryReader { geo in
-            let layout = swipeLayout(for: geo.size.width)
+            let layout = SwipeLayout.make(size: geo.size)
             VStack(spacing: layout.spacing) {
-                directionOption(.up, question: question, width: layout.cardSize, height: layout.optionHeight)
+                directionOption(.up, question: question, width: layout.cardSize, height: layout.optionHeight, scale: layout.optionScale)
 
                 HStack(spacing: layout.spacing) {
-                    directionOption(.left, question: question, width: layout.sideWidth, height: layout.cardSize)
+                    directionOption(.left, question: question, width: layout.sideWidth, height: layout.cardSize, scale: layout.optionScale)
 
                     kanaCard(question, size: layout.cardSize, fontSize: layout.fontSize)
                         .gesture(cardGesture)
                         .accessibilityLabel("当前假名 \(question.prompt.value)")
                         .accessibilityHint("向正确读音方向滑动")
 
-                    directionOption(.right, question: question, width: layout.sideWidth, height: layout.cardSize)
+                    directionOption(.right, question: question, width: layout.sideWidth, height: layout.cardSize, scale: layout.optionScale)
                 }
 
-                directionOption(.down, question: question, width: layout.cardSize, height: layout.optionHeight)
+                directionOption(.down, question: question, width: layout.cardSize, height: layout.optionHeight, scale: layout.optionScale)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-    }
-
-    /// 根据可用宽度自适应计算滑动卡片与四方向选项的尺寸，
-    /// 让中央卡片尽量大且在各尺寸 iPhone 上都不溢出（修复原先固定 154pt 偏小、且在小屏会超宽的问题）。
-    private func swipeLayout(for width: CGFloat) -> SwipeLayout {
-        let spacing: CGFloat = 14
-        let sideWidth = min(max(width * 0.18, 56), 78)
-        let cardSize = max(min(width - sideWidth * 2 - spacing * 2, 250), 120)
-        return SwipeLayout(
-            cardSize: cardSize,
-            sideWidth: sideWidth,
-            spacing: spacing,
-            fontSize: cardSize * 0.52,
-            optionHeight: 58
-        )
     }
 
     private func kanaCard(_ question: PracticeQuestion, size: CGFloat, fontSize: CGFloat) -> some View {
@@ -231,7 +260,8 @@ struct PracticeView: View {
         _ direction: SwipeDirection,
         question: PracticeQuestion,
         width: CGFloat,
-        height: CGFloat
+        height: CGFloat,
+        scale: CGFloat
     ) -> some View {
         let option = question.option(for: direction)
         let state = optionState(for: direction)
@@ -247,7 +277,7 @@ struct PracticeView: View {
                 Image(systemName: direction.systemImage)
                     .font(.caption.weight(.bold))
                 Text(option?.label ?? "--")
-                    .font(.title3.weight(.bold))
+                    .font((scale >= 1.2 ? Font.title : scale >= 1.08 ? Font.title2 : Font.title3).weight(.bold))
                     .lineLimit(1)
                     .minimumScaleFactor(0.72)
                 if let symbol = state.symbol {
@@ -365,25 +395,8 @@ struct PracticeView: View {
     }
 
     private func exitOffset(for direction: SwipeDirection) -> CGSize {
-        switch direction {
-        case .up:
-            return CGSize(width: 0, height: -420)
-        case .down:
-            return CGSize(width: 0, height: 420)
-        case .left:
-            return CGSize(width: -320, height: 0)
-        case .right:
-            return CGSize(width: 320, height: 0)
-        }
+        SwipeLayout.exitOffset(for: direction, container: containerSize)
     }
-}
-
-private struct SwipeLayout {
-    let cardSize: CGFloat
-    let sideWidth: CGFloat
-    let spacing: CGFloat
-    let fontSize: CGFloat
-    let optionHeight: CGFloat
 }
 
 private struct OptionVisualState {
